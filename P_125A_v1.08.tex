@@ -1,0 +1,1334 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{array,amsmath,amssymb,amsthm,booktabs,enumitem,graphicx,lmodern,microtype,needspace,placeins,xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc,positioning,shapes.geometric}
+\raggedbottom
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={Kontsevich-Zagier's (2001) Period Field Is Purely Transcendental and Pinpoints Where Hilbert's Tenth Problem Breaks},
+  pdfauthor={Dave Goel}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newtheoremstyle{openq}%
+  {6pt}{6pt}{\normalfont}{}{\bfseries}{.}{\newline}%
+  {\thmname{#1}~\thmnumber{#2}\thmnote{\ (#3)}}
+\theoremstyle{openq}
+\newtheorem{openquestion}[theorem]{Open Question}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\AAsp}{\mathbb{A}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\SSdel}{\mathbb{S}}
+\newcommand{\Ralg}{\mathbb{R}_{\mathrm{alg}}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cPR}{\mathcal{P}_{\mathbb{R}}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\MTsub}{\mathrm{MT}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\ar}{\mathrm{ar}}
+\newcommand{\conn}{\mathrm{conn}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\MHS}{\mathrm{MHS}}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\MT}{MT}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Alb}{Alb}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\width}{width}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\Hten}{H10}
+
+\begin{document}
+
+\title[Kontsevich--Zagier's (2001) Period Field and Hilbert's Tenth Problem]{Kontsevich--Zagier's (2001) Period Field Is Purely Transcendental and Pinpoints Where Hilbert's Tenth Problem Breaks}
+
+\author{Dave Goel}
+
+\subjclass[2020]{Primary 11J81, 11U05; Secondary 14F42, 11G15, 03B25, 14E08}
+\keywords{Kontsevich--Zagier periods, pure transcendence, Mumford--Tate torsors, CM abelian varieties, Hilbert's tenth problem, single-fold Diophantine representations}
+
+\maketitle
+
+\begin{center}
+\vspace{-0.9em}
+{\small First version: December 13, 2026. This version: December 13, 2026.}
+\vspace{0.35em}
+\end{center}
+
+\begin{abstract}
+We determine the global birational structure of the field $\cF$ of Kontsevich--Zagier periods, classify all units of the localized period ring $\cP[1/\pi]$ and divisors of powers of $\pi$, and establish a sharp dichotomy for Hilbert's tenth problem across period rings and fields. First, $\cF$ is purely transcendental over $\overline{\QQ}$ of countably infinite transcendence degree (with $\pi, \log 2$ prescribed), stays purely transcendental over the mixed Tate period field (recovering $\pi^{1/n} \notin \cF$), and has uniformly Hodge-bounded finite abelian jumps. Second, every unit of $\cP[1/\pi]$ is, up to nonzero algebraic scalars, a quotient of products of weight-one CM abelian atoms, and $\pi$ admits infinitely many length-two factorizations. Third, on the four whole period rings, algebraic-coefficient solvability is decidable while parameter-free $\forall\exists^+$ theory is undecidable; any named transcendental element yields uniform single-fold undecidability across every unital period subring containing it and finite complex adjunction (analogously on affine curves with any nonconstant element and finitely generated domains); over $\cF$, every algebraically independent pair gives undecidability.
+\end{abstract}
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+\subsection{Overview and Main Questions}\label{subsec:overview}
+
+Kontsevich and Zagier \cite{KZ01} defined an effective numerical period as a complex number whose real and imaginary parts are values of absolutely convergent integrals of rational functions with rational coefficients over domains in $\RR^n$ cut out by polynomial inequalities with rational coefficients. Equivalently, letting $k = \overline{\QQ} \subset \CC$, the ring $\cP \subset \CC$ of effective periods is generated over $k$ by the entries of the de~Rham-to-Betti comparison matrices of smooth quasi-projective strict normal crossings pairs over $k$ \cite{KZ01,Goe26NP}. Inverting the Tate period $\pi$ yields the full localized ring $\cP[1/\pi]$ of all numerical periods of algebraic varieties over $k$, and taking fractions yields the full period field $\cF = \Frac(\cP)$.
+
+While classical transcendence theory and recent advances on period relations \cite{OAI-M,OAI-ZP} determine algebraic relations among finite tuples of periods, three fundamental global questions concerning the algebra, arithmetic, and logic of the full ring $\cP$ and field $\cF$ remained open:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Global birational structure of $\cF$.} Is the directed union $\cF = \Frac(\cP)$ of function fields of Mumford--Tate comparison torsors purely transcendental over $\overline{\QQ}$? How are the finite algebraic jumps of finite comparison subfields controlled, and does $\cF$ remain purely transcendental over the full infinite mixed Tate period field $\cF_{\MTsub}$?
+\item \emph{Multiplicative structure and factorization in $\cP$ and $\cP[1/\pi]$.} Beyond the ordinary unit equality $\cP^\times = \overline{\QQ}^\times$ \cite[Proposition~7.1]{ZY26}, what is the full unit group $\cP[1/\pi]^\times$, what are all divisors of powers $\pi^r$ in $\cP$, and how does unique factorization fail at $\pi$?
+\item \emph{Diophantine decidability and single-fold arithmetic.} Where does the boundary lie between decidability and undecidability for polynomial equations whose unknowns range over $\cP$, $\cPR$, $\cP[1/\pi]$, $\cPR[1/\pi]$, their arbitrary unital subrings, their finite complex extensions, and the full field $\cF$? In particular, does single-fold Diophantine undecidability \cite{OAI-SF} transfer uniformly to all such subrings?
+\end{enumerate}
+
+We resolve the first two questions completely and establish the sharp decidability/undecidability dichotomy and single-fold transfer for the third (with the single-parameter field question reduced by exact Turing equivalence to $\Hten(\overline{\QQ}(t); t)$). Figures~\ref{fig:overview}--\ref{fig:cm-cone} and Table~\ref{tab:comparison} summarize the progression from prior results to the theorems proved in this paper.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth, font=\small]
+  \colorlet{newGreen}{green!46!black}
+  \colorlet{newGreenDark}{green!30!black}
+  \colorlet{newRed}{red!72!black}
+  \colorlet{redPale}{red!13}
+  \colorlet{openFill}{black!18}
+  \colorlet{openDraw}{black!52}
+  \colorlet{frameGray}{black!40}
+
+  \draw[rounded corners=3.5pt, draw=frameGray, line width=0.55pt]
+    (0.00, 0.00) rectangle (15.60, 6.72);
+
+  \fill[newGreen, draw=newGreenDark, line width=0.5pt] (3.30, 6.14) rectangle (3.68, 6.42);
+  \node[anchor=west, font=\scriptsize] at (3.78, 6.28) {Decidable};
+
+  \fill[redPale] (6.65, 6.14) rectangle (7.03, 6.42);
+  \fill[pattern=north east lines, pattern color=newRed!55] (6.65, 6.14) rectangle (7.03, 6.42);
+  \draw[newRed, line width=0.55pt] (6.65, 6.14) rectangle (7.03, 6.42);
+  \node[anchor=west, font=\scriptsize] at (7.13, 6.28) {Undecidable};
+
+  \fill[openFill, draw=openDraw, line width=0.5pt] (10.55, 6.14) rectangle (10.93, 6.42);
+  \node[anchor=west, font=\scriptsize] at (11.03, 6.28) {Open (\textbf{?})};
+
+  \node[anchor=west, font=\scriptsize\bfseries] at (0.35, 5.72)
+    {$\Hten$ decidability phase grid across period rings \& $\cF$ (Theorems~\ref{thm:dichotomy}--\ref{thm:field-h10})};
+
+  \node[font=\tiny\bfseries, align=center] at (3.94, 5.10) {Whole rings $\cP, \cPR,$\\[3pt]$\cP[1/\pi], \cPR[1/\pi]$ ($0$ param)};
+  \node[font=\tiny\bfseries, align=center] at (7.16, 5.10) {$\ZZ[a] \subseteq R \subseteq \cP[1/\pi]$\\[3pt]or $\widetilde{\cP}_z$ ($1$ trans.\ $a$)};
+  \node[font=\tiny\bfseries, align=center] at (10.38, 5.10) {Whole rings\\[3pt]$\forall\exists^+$ ($0$ param)};
+  \node[font=\tiny\bfseries, align=center] at (13.60, 5.10) {Full period field $\cF$\\[3pt]$1$ param $\pi$ vs.\ $2$};
+
+  \node[anchor=east, font=\scriptsize\bfseries, text=black!75, align=right] at (2.28, 3.79) {(a) Prior\\[-1pt]{\tiny (literature)}};
+  \foreach \xx in {2.38, 5.60, 8.82, 12.04} {
+    \fill[openFill] (\xx, 3.10) rectangle (\xx+3.12, 4.48);
+    \draw[openDraw, line width=0.55pt] (\xx, 3.10) rectangle (\xx+3.12, 4.48);
+  }
+  \node[align=center, text=black!85] at (3.94, 3.79) {{\scriptsize\textbf{?} Open}\\[1.5pt]{\tiny fixed tuples only}\\[0.5pt]{\tiny\cite{Goe26KZ,Goe26RP}}};
+  \node[align=center, text=black!85] at (7.16, 3.79) {{\scriptsize\textbf{?} Open}\\[1.5pt]{\tiny full fn./poly.\ rings}\\[0.5pt]{\tiny only \cite{MS22}}};
+  \node[align=center, text=black!85] at (10.38, 3.79) {{\scriptsize\textbf{?} Open}\\[2pt]{\tiny no $\forall\exists^+$ def.\ of $\ZZ$}};
+  \node[align=center, text=black!85] at (13.60, 3.79) {{\scriptsize\textbf{?} Open}\\[2pt]{\tiny $\CC(t_1,t_2)$ \cite{KR92}; \cite{Eis04}}};
+
+  \node[anchor=east, font=\scriptsize\bfseries, text=newGreenDark, align=right] at (2.28, 1.94) {(b) This\\[-1pt]paper\\[-1pt]{\tiny (proved)}};
+  \fill[newGreen] (2.38, 1.14) rectangle (5.50, 2.74);
+  \draw[newGreenDark, line width=0.65pt] (2.38, 1.14) rectangle (5.50, 2.74);
+  \node[align=center, text=white, font=\tiny\bfseries] at (3.94, 1.94)
+    {{\scriptsize DECIDABLE}\\[2pt]alg.\ coeffs (Thm.~\ref*{thm:dichotomy})\\[1pt]Nullstellensatz/Tarski};
+
+  \fill[redPale] (5.60, 1.14) rectangle (8.72, 2.74);
+  \fill[pattern=north east lines, pattern color=newRed!42] (5.60, 1.14) rectangle (8.72, 2.74);
+  \draw[newRed, line width=0.65pt] (5.60, 1.14) rectangle (8.72, 2.74);
+  \node[align=center, text=newRed, font=\tiny\bfseries, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.5pt, rounded corners=1.4pt] at (7.16, 1.94)
+    {{\scriptsize UNDECIDABLE}\\[2pt]$M=4$ single-fold ($R$)\\[1pt]$M(z)$, $\widetilde{\cP}_z$ (Thm.~\ref*{thm:dichotomy})};
+
+  \fill[redPale] (8.82, 1.14) rectangle (11.94, 2.74);
+  \fill[pattern=north east lines, pattern color=newRed!42] (8.82, 1.14) rectangle (11.94, 2.74);
+  \draw[newRed, line width=0.65pt] (8.82, 1.14) rectangle (11.94, 2.74);
+  \node[align=center, text=newRed, font=\tiny\bfseries, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.6pt, rounded corners=1.4pt] at (10.38, 1.94)
+    {{\scriptsize UNDECIDABLE}\\[2pt]$1$ universal var, $1$ eq.\\[1pt](Thm.~\ref*{thm:field-h10}(1))};
+
+  \fill[openFill] (12.04, 1.96) rectangle (15.16, 2.74);
+  \draw[openDraw, line width=0.55pt] (12.04, 1.96) rectangle (15.16, 2.74);
+  \node[align=center, font=\tiny\bfseries, text=black!85] at (13.60, 2.35)
+    {\textbf{?} $\pi$: $\equiv_T \Hten(\overline{\QQ}(t); t)$};
+  \fill[redPale] (12.04, 1.14) rectangle (15.16, 1.96);
+  \fill[pattern=north east lines, pattern color=newRed!42] (12.04, 1.14) rectangle (15.16, 1.96);
+  \draw[newRed, line width=0.65pt] (12.04, 1.14) rectangle (15.16, 1.96);
+  \node[align=center, text=newRed, font=\fontsize{5.0pt}{5.8pt}\selectfont\bfseries, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.1pt, rounded corners=1.2pt] at (13.60, 1.55)
+    {UNDEC.\ alg.\ indep.\ $a,b$\\[-0.2pt](Thm.~\ref*{thm:field-h10}(2))};
+
+  \draw[frameGray, line width=0.4pt] (0.30, 0.80) -- (15.30, 0.80);
+  \node[font=\scriptsize, text=black!75, align=center] at (7.80, 0.40)
+    {\emph{Open frontier:} $\Hten(\cF; \pi) \equiv_T \Hten(\overline{\QQ}(t); t)$ (Open Q.~\ref{oq:h10-pi}),
+     effective $M(z)$ for constants like $e, \gamma$ (Open Q.~\ref{oq:eff-M}),\\
+     and atomicity / factorization elasticity in $\cP$ beyond divisors of $\pi^r$ (Open Q.~\ref{oq:elasticity}).};
+\end{tikzpicture}
+\caption{Decidability phase grid for Hilbert's tenth problem across period rings and the full period field $\cF$ (Theorems~\ref{thm:dichotomy}--\ref{thm:field-h10}). \textbf{(a)~Prior state of the art:} All four columns stood open beyond fixed-tuple decidability \cite{Goe26KZ,Goe26RP}, full polynomial/integral-function rings \cite{MS22}, and transcendental function fields \cite{KR92,Eis04}. \textbf{(b)~This paper:} Across the exact same four columns, parameter-free $\Hten$ is decidable on all four whole period rings (algebraic coefficients), uniform $M = 4$ single-fold undecidable on every unital subring $\ZZ[a] \subseteq R \subseteq \cP[1/\pi]$ (and $M(z)$ on $\widetilde{\cP}_z$), undecidable in the parameter-free $\forall\exists^+$ theory, and undecidable over $\cF$ with any two algebraically independent parameters, leaving only the single-parameter problem $\Hten(\cF; \pi) \equiv_T \Hten(\overline{\QQ}(t); t)$ open.}
+\label{fig:overview}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth, font=\small]
+  \colorlet{priorDraw}{green!44!black}
+  \colorlet{newGreen}{green!46!black}
+  \colorlet{newGreenDark}{green!30!black}
+  \colorlet{newRed}{red!72!black}
+  \colorlet{redPale}{red!13}
+  \colorlet{openFill}{black!18}
+  \colorlet{openDraw}{black!52}
+
+
+  \begin{scope}[yshift=6.22cm]
+    \node[anchor=south, font=\small\bfseries, text=black!85] at (4.88, 4.24)
+      {(a) Prior state of the art: only the $s = 0$ unit line known};
+    \fill[openFill] (0.00, 0.00) rectangle (9.75, 3.97);
+    \draw[priorDraw, line width=2.4pt] (0.00, 0.00) -- (9.75, 0.00);
+    \draw[->, black!80, line width=0.8pt] (0, 0) -- (10.15, 0) node[right, font=\footnotesize] {$r$};
+    \draw[->, black!80, line width=0.8pt] (0, 0) -- (0, 4.20);
+    \node[rotate=90, anchor=south, font=\footnotesize, text=black!85] at (-0.64, 1.98) {CM weight $s(a)$};
+    \foreach \rr in {0,1,2,3} {
+      \pgfmathsetmacro{\ux}{3.00*\rr}
+      \draw[black!70, line width=0.55pt] (\ux, -0.10) -- (\ux, 0.00);
+      \node[below, font=\footnotesize] at (\ux, -0.11) {$\rr$};
+      \filldraw[fill=priorDraw, draw=black, line width=0.5pt] (\ux, 0.00) circle (2.5pt);
+    }
+    \foreach \ss in {0,1,2,3,4,5,6} {
+      \pgfmathsetmacro{\vy}{0.62*\ss}
+      \draw[black!70, line width=0.55pt] (-0.10, \vy) -- (0.00, \vy);
+      \node[left, font=\footnotesize] at (-0.11, \vy) {$\ss$};
+    }
+    \node[align=center, text=black!85, font=\footnotesize, fill=white, fill opacity=0.94, text opacity=1,
+          draw=openDraw, line width=0.55pt, rounded corners=2pt, inner sep=4.0pt] at (4.88, 2.20)
+      {{\small\bfseries ? OPEN for all $s > 0$}\\[2pt]
+       Divisors of $\pi^r$, localized units $\cP[1/\pi]^\times$,\\
+       and factorizations of $\pi$ unknown};
+    \node[anchor=north, font=\scriptsize\bfseries, text=priorDraw] at (4.88, -0.46)
+      {Prior ($s = 0$): $\cP^\times = \overline{\QQ}^\times$ \cite[Prop.~7.1]{ZY26}};
+  \end{scope}
+
+  \begin{scope}[yshift=0cm]
+    \node[anchor=south, font=\small\bfseries, text=newGreenDark] at (4.88, 4.24)
+      {(b) This paper (Theorems~\ref{thm:cm-fact} \& \ref{thm:cm-units}): exact CM-atom cone $0 \le s \le 2r$};
+    \fill[redPale] (0.00, 0.00) -- (9.60, 3.97) -- (0.00, 3.97) -- cycle;
+    \fill[pattern=north east lines, pattern color=newRed!38]
+      (0.00, 0.00) -- (9.60, 3.97) -- (0.00, 3.97) -- cycle;
+    \fill[green!24] (0.00, 0.00) -- (9.75, 0.00) -- (9.75, 3.97) -- (9.60, 3.97) -- cycle;
+    \draw[priorDraw, line width=2.2pt] (0.00, 0.00) -- (9.75, 0.00);
+    \draw[newGreenDark, line width=1.45pt] (0.00, 0.00) -- (9.60, 3.97);
+    \draw[->, black!80, line width=0.8pt] (0, 0) -- (10.15, 0) node[right, font=\footnotesize] {$r$};
+    \draw[->, black!80, line width=0.8pt] (0, 0) -- (0, 4.20);
+    \node[rotate=90, anchor=south, font=\footnotesize, text=black!85] at (-0.64, 1.98) {CM weight $s(a)$};
+    \foreach \rr in {0,1,2,3} {
+      \pgfmathsetmacro{\ux}{3.00*\rr}
+      \draw[black!70, line width=0.55pt] (\ux, -0.10) -- (\ux, 0.00);
+      \node[below, font=\footnotesize] at (\ux, -0.11) {$\rr$};
+    }
+    \foreach \ss in {0,1,2,3,4,5,6} {
+      \pgfmathsetmacro{\vy}{0.62*\ss}
+      \draw[black!70, line width=0.55pt] (-0.10, \vy) -- (0.00, \vy);
+      \node[left, font=\footnotesize] at (-0.11, \vy) {$\ss$};
+    }
+    \foreach \rr/\smax in {0/0, 1/2, 2/4, 3/6} {
+      \foreach \ss in {0,...,\smax} {
+        \pgfmathsetmacro{\ux}{3.00*\rr}
+        \pgfmathsetmacro{\vy}{0.62*\ss}
+        \filldraw[fill=newGreen, draw=black, line width=0.5pt] (\ux, \vy) circle (2.5pt);
+      }
+    }
+    \node[diamond, fill=blue!72!black, draw=white, line width=0.7pt, inner sep=2.7pt] at (3.00, 0.62) {};
+    \node[anchor=west, font=\scriptsize\bfseries, text=newRed, fill=white, fill opacity=0.95, text opacity=1,
+          draw=newRed!70, line width=0.55pt, inner sep=2.8pt, rounded corners=2pt, align=center] at (0.35, 3.22)
+      {{\footnotesize Excluded ($s > 2r$)}\\[1.2pt]no divisor of $\pi^r$ has $> 2r$ atoms};
+    \draw[<->, newGreenDark, dashed, line width=0.95pt] (6.18, 0.68) to[bend right=18] (6.18, 1.80);
+    \node[font=\scriptsize\bfseries, text=newGreenDark, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt, rounded corners=1.2pt, align=center] at (7.48, 1.24) {$s(a) + s(b) = 2r$};
+    \node[anchor=north, font=\scriptsize\bfseries, text=blue!72!black] at (4.88, -0.44)
+      {Diamond $(1,1)$: $\infty$ length-$2$ factorizations of $\pi$ (non-UFD); prior $s = 0$ line retained};
+  \end{scope}
+\end{tikzpicture}
+\caption{Divisors $a \mid \pi^r$ in $\cP$ in the $(r, s)$-plane (Theorems~\ref{thm:cm-fact} and~\ref{thm:cm-units}). \textbf{(a)~Prior state of the art:} Only the unit baseline $s = 0$ ($\cP^\times = \overline{\QQ}^\times$ \cite[Prop.~7.1]{ZY26}) was known while the entire $s > 0$ region remained open (gray). \textbf{(b)~This paper:} On the exact same $(r, s)$ axes (retaining the prior $s = 0$ unit baseline), the exact CM-atom cone $0 \le s(a) \le 2r$ is proved (green), $s > 2r$ is excluded (hatched red), complementary factors pair symmetrically via $s(a) + s(b) = 2r$, and the weight-$1$ diamond $(1, 1)$ carries infinitely many non-associate length-$2$ factorizations of $\pi$.}
+\label{fig:cm-cone}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\caption{Comparison of prior state of the art and the theorems proved in this paper.}
+\label{tab:comparison}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{6.3cm}@{}}
+\toprule
+\textbf{Problem} & \textbf{Prior state of the art} & \textbf{This paper} \\
+\midrule
+Global birational structure of $\cF = \Frac(\cP)$ &
+  Finite-stage period relations \cite{OAI-M,OAI-ZP}; $\pi^{u/v} \notin \cF$ \cite{Goe26NP}; global rationality and $\cF/\cF_{\MTsub}$ open &
+  \textbf{$\cF \cong_{\overline{\QQ}} \overline{\QQ}(t_1, t_2, \dots)$} with $\pi, \log 2$ prescribed; finite abelian jump dividing $D(V)$; nested pure transcendence over $\cF_{\MTsub}(\QQ) \subset \cF_{\MTsub}$ (Theorem~\ref{thm:pure-trans}) \\
+Ring models, $\cP[1/\pi]^\times$, and divisors of $\pi^r$ &
+  Ordinary unit equality $\cP^\times = \overline{\QQ}^\times$ \cite[Prop.~7.1]{ZY26}; localized units and factorization of $\pi^r$ open &
+  \textbf{Polynomial \& Laurent big-cell models}; complete CM-period classification of $\cP[1/\pi]^\times$ and $a \mid \pi^r$; weight-$1$ CM atoms; infinitely many length-$2$ factorizations of $\pi$ (Theorem~\ref{thm:cm-fact}) \\
+Hilbert's tenth problem on period rings \& subrings &
+  Fixed-tuple period decidability \cite{Goe26KZ,Goe26RP}; full-ring adapted single-fold definitions \cite{MS22}; subring dichotomy open &
+  \textbf{Decidable} on all $4$ whole rings (alg.\ coeffs); \textbf{uniform $M = 4$ single-fold undecidable} on every $\ZZ[a] \subseteq R \subseteq \cP[1/\pi]$, $M > 2s + 2g$ on curves, $M(z)$ on $\widetilde{\cP}_z$; parameter-free $\forall\exists^+$ undecidable (Theorems~\ref{thm:uniform-sf}--\ref{thm:field-h10}) \\
+Hilbert's tenth problem on $\cF$ \& function fields &
+  Undecidable over $\CC(t_1, t_2)$ \cite{KR92} and with adapted parameters on $\dim \ge 2$ varieties \cite{Eis04} &
+  \textbf{Undecidable for every algebraically independent pair $a, b$} in $\cF$ or any finitely generated function field over an algebraically closed char-$0$ field $k_0$ (single eq.); $\Hten(\cF; \pi) \equiv_T \Hten(\overline{\QQ}(t); t)$ (Theorem~\ref{thm:field-h10}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Statements of the Main Theorems}\label{subsec:main-theorems}
+
+Throughout this paper, $k := \overline{\QQ} \subset \CC$ denotes the algebraic closure of $\QQ$ in $\CC$, $\Ralg := k \cap \RR$ denotes the field of real algebraic numbers, $\cP \subset \CC$ is the ring of effective Kontsevich--Zagier periods, $\cPR := \cP \cap \RR$, and $\cF := \Frac(\cP)$. When stating general function-field results over an arbitrary algebraically closed field of characteristic zero, we write $k_0$ so that $k = \overline{\QQ}$ remains fixed globally. Following Section~\ref{subsec:mt-pure}, for any directed family $\cD$ of Tate-augmented mixed Tate compatible subquotients of effective geometric systems over number fields, we write $\cF_{\cD} \subset \cF$ for the subfield generated over $k$ by their periods; in particular, $\cF_{\MTsub}(\QQ)$ uses all such systems defined over $\QQ$ (containing $k$, $\pi$, $\log p$ for every prime $p$, and all convergent multiple zeta values by \cite{Bro12}), and $\cF_{\MTsub} = \cF_{\MTsub}(k)$ uses all such systems over number fields.
+
+\begin{theorem}[Global pure transcendence and stabilized algebraic jumps of $\cF$]\label{thm:pure-trans}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item The full period field $\cF = \Frac(\cP)$ is purely transcendental over $k = \overline{\QQ}$ of countably infinite transcendence degree: $\cF \cong_k k(t_1, t_2, \dots)$, and one may prescribe $\pi$ and $\log 2$ among the variables of a pure transcendence basis.
+\item For every finite comparison field $K = k(B_V) \subset \cF$ arising from an effective geometric system $V$ \textup{(}not necessarily Tate-augmented\textup{)} with connected Mumford--Tate group $G = \MT(V)$, the relative algebraic closure $K^*$ of $K$ in $\cF$ is a finite abelian Galois extension of $K$ whose degree $[K^* : K]$ divides $D(V) := [\pi_1(G^{\red}) : \Lambda_V]$, the index of the subgroup $\Lambda_V$ generated by the $\Aut(\CC/\QQ)$-orbit of the Hodge cocharacter class $[\mu_V]$ inside the algebraic fundamental group $\pi_1(G^{\red})$ of the reductive quotient $G^{\red} = G / R_u(G)$. Furthermore, $\cF$ is purely transcendental over $K^*$.
+\item For every directed family $\cD$ of Tate-augmented mixed Tate compatible subquotients over number fields \textup{(}in particular $\cF_{\cD} = \cF_{\MTsub}(\QQ)$ or $\cF_{\cD} = \cF_{\MTsub}$\textup{)}, the field $\cF_{\cD}$ is relatively algebraically closed in $\cF$, the extension $\cF_{\cD}/k$ is purely transcendental, and $\cF$ is purely transcendental over $\cF_{\cD}$ of countably infinite transcendence degree. In particular, this recovers $\pi^{1/n} \notin \cF$ for every integer $n \ge 2$ \textup{(}cf.\ \cite{Goe26NP}\textup{)} and extends it to all elements algebraic over $\cF_{\MTsub}$ outside $\cF_{\MTsub}$, while $\{\pi\} \cup \{\log p : p \text{ prime}\}$ extends simultaneously to a pure transcendence basis of $\cF_{\MTsub}(\QQ)/k$, of $\cF_{\MTsub}/k$, and of $\cF/k$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Polynomial models, units of {$\cP[1/\pi]$}, and exact CM-factorization of $\pi^r$]\label{thm:cm-fact}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item Every finitely generated $k$-subalgebra of $\cP$ embeds into a polynomial ring $k[x_1, \dots, x_N]$, and every finitely generated $k$-subalgebra of $\cP[1/\pi]$ embeds into a Laurent polynomial ring $k[x_1^{\pm 1}, \dots, x_r^{\pm 1},\allowbreak y_1, \dots, y_s]$ in which every prescribed transcendental element remains nonconstant.
+\item In the localized period ring $\cP[1/\pi]$, every unit $u \in \cP[1/\pi]^\times$ is, up to a factor in $k^\times$, a signed product \textup{(}a quotient of two finite products\textup{)} of weight-one periods of CM abelian varieties over $k$.
+\item For every integer $r \ge 0$, every element $a \in \cP$ dividing $\pi^r$ in $\cP$ is, up to a factor in $k^\times$, a product of $s$ weight-one CM character periods \textup{(}each realized as a single weight-one eigenperiod $p(E, \Psi_j)$ of a CM abelian variety $A_{\Psi_j}$ over $k$\textup{)} for a unique integer $0 \le s \le 2r$, with the complementary divisor $b = \pi^r/a \in \cP$ factoring into $2r - s$ such weight-one CM factors \textup{(}obtained by decomposing the Hodge-cocharacter weight functions of $a$ and $b$ into $s$ and $2r - s$ zero-one CM types on a finite Galois CM field $E/\QQ$\textup{)}.
+\item Every weight-one CM character period \textup{(}that is, every element of $\cP \cap \cP[1/\pi]^\times$ of Hodge weight one\textup{)} is an irreducible atom in $\cP$, every nontrivial factorization of $\pi$ in $\cP$ has exact length two into two such weight-one CM atoms, and $\pi$ admits infinitely many pairwise non-associate two-atom factorizations $\pi = \lambda_D\,\omega_{E_D}\omega'_{E_D}$ in $\cP$, indexed by pairwise distinct imaginary quadratic fields $\QQ(\sqrt{-D})$. In particular, $\cP$ is neither a unique factorization domain nor a finite-factorization domain.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Uniform single-fold Diophantine arithmetic on Laurent rings, affine curves, and finitely generated domains]\label{thm:uniform-sf}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Laurent rings and subrings, $M = 4$.} Let $R$ be an integral domain of characteristic zero such that every finite subset of $R$ lies in a finitely generated unital subring admitting an embedding into a Laurent polynomial ring over a characteristic-zero field in which any prescribed transcendental element of $R$ remains nonconstant. Then for every transcendental element $a \in R$, an explicit polynomial system over $\ZZ[a]$ built from two Pell equations with $b = c^4$, $D = b^2 - 1$ \textup{(}$c \in \{a, a + n\}$\textup{)} defines $\NN$ and $\ZZ$ inside $R$ single-fold \textup{(}with exactly one witness tuple per integer\textup{)}. Consequently, for every integer $r \ge 1$ and every recursively enumerable subset $S \subseteq \ZZ^r$, there is a single fixed polynomial $P_S \in \ZZ[a, A_1, \dots, A_r, W_1, \dots, W_m]$ \textup{(}uniform in $R$ and $a$\textup{)} such that for all $\mathbf{n} \in R^r$, the equation $P_S(a, \mathbf{n}, \mathbf{w}) = 0$ has exactly one solution $\mathbf{w} \in R^m$ when $\mathbf{n} \in S$ and zero solutions otherwise. In particular, Hilbert's tenth problem over $R$ with named parameter $a$ is undecidable for a single fixed polynomial family even under the promise of at most one solution.
+\item \emph{Affine curves, $M > 2s + 2g$.} Let $C$ be a smooth projective connected curve of genus $g$ over an algebraically closed field $K$ of characteristic zero, and let $S \subset C$ be a finite set of $s$ points. For every integer $M > 2s + 2g$, the same two-Pell system with $b = c^M$, $D = c^{2M} - 1$ yields all single-fold definability and undecidability conclusions of part~\textup{(1)} simultaneously across every unital subring $R \subseteq K[C \setminus S]$ and every nonconstant element $a \in R$.
+\item \emph{Simultaneous finitely generated domains.} Let $A$ be any finitely generated domain over a field of characteristic zero \textup{(}or any finitely generated $\ZZ$-domain of characteristic zero\textup{)}. There exists a single integer $M = M(A) \ge 4$ such that the two-Pell system of exponent $M$ gives all single-fold definability and undecidability conclusions of part~\textup{(1)} simultaneously for every element $a \in A$ transcendental over the base field \textup{(}respectively over $\QQ$\textup{)} and every intermediate unital subring $\ZZ[a] \subseteq R \subseteq A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharp Hilbert's tenth problem dichotomy and single-fold arithmetic over period subrings and finite complex adjunctions]\label{thm:dichotomy}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Positive decidability on the four whole rings.} For each of the four whole rings $\cP$, $\cPR$, $\cP[1/\pi]$, and $\cPR[1/\pi]$, there is an algorithm deciding whether an arbitrary system of polynomial equations with algebraic coefficients \textup{(}in $k$ for $\cP, \cP[1/\pi]$; in $\Ralg$ for $\cPR, \cPR[1/\pi]$\textup{)} has a solution in the ring.
+\item \emph{Uniform single-fold undecidability across every unital subring of $\cP[1/\pi]$.} For every transcendental element $a \in \cP[1/\pi]$ and every unital subring $\ZZ[a] \subseteq R \subseteq \cP[1/\pi]$ \textup{(}including $\cP$, $\cPR$, $\cP[1/\pi]$, $\cPR[1/\pi]$, and every subring of mixed Tate, elliptic, abelian, or modular periods containing $a$, with $a$ real when $R \subseteq \cPR[1/\pi]$\textup{)}, the explicit exponent $M = 4$ two-Pell system of Theorem~\ref{thm:uniform-sf}\textup{(1)} defines $\NN$ and every recursively enumerable subset of $\ZZ^r$ single-fold inside $R$, and Hilbert's tenth problem over $R$ with named parameter $a$ is undecidable for a single fixed polynomial family even under the at-most-one-solution promise.
+\item \emph{Stability under arbitrary finite complex adjunctions and normalization.} Let $z = (z_1, \dots, z_r) \in \CC^r$ be any finite tuple of complex numbers, and let $\widetilde{\cP}_z$ denote the integral closure of $\cP[1/\pi, z]$ inside $\cF(z)$. There exists an integer $M = M(z) \ge 4$ \textup{(}an existence statement depending on an algebraic presentation of $z$, not claimed to be computable from arbitrary complex oracles, with explicit $M = 4$ for $r = 0$\textup{)} such that the two-Pell system of exponent $M$ yields all single-fold definability and undecidability conclusions of Theorem~\ref{thm:uniform-sf}\textup{(1)} simultaneously for every transcendental $a \in \widetilde{\cP}_z$ and every unital subring $\ZZ[a] \subseteq R \subseteq \widetilde{\cP}_z$ \textup{(}and in particular every $\ZZ[a] \subseteq R \subseteq \cP[1/\pi, z]$ and, for real $a$, its real part $\ZZ[a] \subseteq R \subseteq \cP[1/\pi, z] \cap \RR$\textup{)}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Parameter-free $\forall\exists^+$ undecidability and Hilbert's tenth problem over $\cF$]\label{thm:field-h10}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item Over each of the four whole rings $\cP$, $\cPR$, $\cP[1/\pi]$, and $\cPR[1/\pi]$, every recursively enumerable subset of $\ZZ^r$ \textup{(}and in particular $\ZZ$ itself\textup{)} is definable without parameters by a positive formula with one universal variable followed by existential variables, and the parameter-free positive universal-existential \textup{(}$\forall\exists^+$\textup{)} theory is undecidable even with one universal variable and one polynomial equation.
+\item Over the full period field $\cF = \Frac(\cP)$, Hilbert's tenth problem $\Hten(\cF; a, b)$ is undecidable \textup{(}even for a single equation\textup{)} for every pair of elements $a, b \in \cF$ algebraically independent over $\overline{\QQ}$ \textup{(}in particular for $\pi$ and $\log 2$\textup{)}. More generally, for every algebraically closed field $k_0$ of characteristic zero, every finitely generated field extension $K/k_0$, every purely transcendental extension $L/K$, and every pair $a, b \in K$ algebraically independent over $k_0$, polynomial solvability over $L$ with coefficients in $\ZZ[a, b]$ is undecidable even for a single equation.
+\item Over $\cF$ with the single named parameter $\pi$, Hilbert's tenth problem $\Hten(\cF; \pi)$ is Turing-equivalent to $\Hten(\overline{\QQ}(t); t)$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Relation to Prior Work and Roadmap}\label{subsec:prior}
+
+This work builds on the period-monodromy orbit theorem \cite[Theorem~7.3]{OAI-M}, the qualitative Mumford--Tate and finite-precision Hodge comparison theorems for path-geometric systems \cite[Lemma~6.1, Definition~6.7, Theorem~7.6(i), Proposition~10.1, Theorem~15.3]{OAI-ZP}, the single-fold Diophantine representation theorem over $\NN$ \cite[Theorem~1.1]{OAI-SF}, and the line-bundle SNC suspension realization of Kontsevich--Zagier periods \cite[Proposition~2.1 and Lemma~3.1]{Goe26NP}. Several adjacent recent results address different problems and are clearly distinguished from ours:
+\begin{itemize}[leftmargin=1.5em]
+\item Zhang and Yang \cite[Proposition~7.1]{ZY26} proved the ordinary unit equality $\cP^\times = \overline{\QQ}^\times$ and studied intersections of $\cP$ with fields generated by $\pi$ and $\Gamma(a/N)$; Stander \cite[Theorem~9 and Appendix~C]{Sta26} independently classified Gamma-field intersections and non-periods; Goel \cite{Goe26NP} established non-periods including $\pi^{u/v} \notin \cF$. None of these addresses global rationality of $\cF$, the localized unit group $\cP[1/\pi]^\times$ and CM-factorization of $\pi^r$, or Diophantine undecidability.
+\item Algorithmic work on periods over $\overline{\QQ}$ \cite{Goe26KZ,Goe26RP} decides polynomial identities among fixed period tuples (along with the first-order theory of $(\RR, +, \cdot, <)$ with fixed period constants \cite{Goe26KZ}) and the first-order theory of the real exponential field expanded by parametric semialgebraic integrals and restricted period functions \cite{Goe26RP}; here, by contrast, the unknowns range over the period rings $\cP$, $\cP[1/\pi]$, their arbitrary subrings, and the period field $\cF$ themselves.
+\item Miller and Shlapentokh \cite[\S\S3--4]{MS22} established single-fold Diophantine definitions over full rings of integral functions of characteristic-zero function fields and full polynomial rings over characteristic-zero domains using Pell evaluations with adapted parameters. Our Theorem~\ref{thm:uniform-sf} eliminates both the full-ring hypothesis and parameter adaptation, achieving one fixed system across all intermediate unital subrings $\ZZ[a] \subseteq R \subseteq A$ with arbitrary nonconstant parameters and Laurent denominators, and our Theorem~\ref{thm:dichotomy}(3) extends uniformity across infinite-transcendence-degree unions $\cP[1/\pi, z]$ via bounded-degree one-parameter translation directions.
+\item Over function fields, Kim and Roush \cite{KR92} proved undecidability of Hilbert's tenth problem over $\CC(t_1, t_2)$, and Eisentr\"ager \cite[Theorem~1.2]{Eis04} proved undecidability over function fields of varieties of dimension at least two over $\CC$ using some pair of parameters adapted to the variety. Combining \cite{KR92} with Theorem~\ref{thm:pure-trans}(1) yields undecidability for $(\pi, \log 2)$ directly (Theorem~\ref{thm:field-h10-basic}), while Appendix~\ref{app:two-params} (Theorem~\ref{thm:arbitrary-pair}) uses Bertini pencils and rank-one quadratic twists to remove parameter adaptation completely and establish undecidability for every prescribed algebraically independent pair $a, b$.
+\end{itemize}
+
+\emph{Roadmap.} Section~\ref{sec:foundations} establishes the finite-stage comparison torsor framework from \cite{Goe26NP,OAI-M,OAI-ZP}. Section~\ref{sec:pure-trans} proves Theorem~\ref{thm:pure-trans}: uniform Hodge-cocharacter stabilization of finite algebraic jumps, pure transcendence of connected-kernel quotients, global rationality of $\cF/\overline{\QQ}$, and pure transcendence over $\cF_{\MTsub}$. Section~\ref{sec:cm-fact} proves Theorem~\ref{thm:cm-fact}: polynomial and Laurent big-cell models, the classification of $\cP[1/\pi]^\times$ and divisors of $\pi^r$ via zero-one CM types, atomicity, and infinitely many two-atom factorizations of $\pi$. Section~\ref{sec:uniform-sf} proves Theorem~\ref{thm:uniform-sf}: the uniform Laurent two-Pell theorem ($M = 4$), the affine-curve theorem ($M > 2s + 2g$), simultaneous finitely generated domains, and single-fold transfer via \cite{OAI-SF}. Section~\ref{sec:period-h10} proves Theorems~\ref{thm:dichotomy}(1)--(2), \ref{thm:field-h10}(1), \ref{thm:field-h10}(3), and the $(\pi, \log 2)$ case of Theorem~\ref{thm:field-h10}(2). Section~\ref{sec:discussion} records three open questions. Appendix~\ref{app:adjunctions} proves Theorem~\ref{thm:dichotomy}(3) (stability under arbitrary finite complex adjunctions and normalization), and Appendix~\ref{app:two-params} proves Theorem~\ref{thm:field-h10}(2) in full generality (arbitrary-pair undecidability over general characteristic-zero function fields).
+
+\section{Geometric Foundations, Period Torsors, and Primary Inputs}\label{sec:foundations}
+
+Throughout, $k = \overline{\QQ} \subset \CC$ denotes the algebraic closure of $\QQ$ inside $\CC$. A complex number is an effective Kontsevich--Zagier period if its real and imaginary parts are expressible as finite linear combinations over $\QQ$ of absolutely convergent integrals of rational functions with algebraic coefficients over semialgebraic domains defined by polynomial inequalities with algebraic coefficients; by \cite[\S1.1]{KZ01} and \cite[Theorem~1.1]{VS15}, restricting to rational coefficients defines the exact same ring $\cP$. Denote by $\cP \subset \CC$ the unital $k$-subalgebra of effective numerical Kontsevich--Zagier periods, by $\cPR = \cP \cap \RR$ its real subring, by $\cP[1/\pi]$ and $\cPR[1/\pi]$ their localizations obtained by inverting $\pi$, and by $\cF = \Frac(\cP) = \Frac(\cP[1/\pi]) \subset \CC$ the field of all periods.
+
+\subsection{Realization of Effective Periods via Smooth Affine Generators}\label{subsec:eff-real}
+
+We organize finite tuples of periods through finite direct sums of relative cohomology realizations of smooth quasi-projective strict normal crossings pairs over number fields.
+
+\begin{definition}[Effective geometric systems and inverse comparison matrices]\label{def:eff-sys}
+An \emph{effective geometric system} $V$ over a number field $L \subset k$ is a finite direct sum of relative cohomology triples
+\[
+  V = \bigoplus_{j=1}^{m} H^{a_j}(X_j, D_j),
+\]
+where each $X_j$ is a smooth quasi-projective variety of dimension $n_j \ge 0$ over $L$, each $D_j \subset X_j$ is a strict normal crossings divisor over $L$ (possibly empty), and $a_j \ge 0$ is an integer. We equip $V$ with its rational Betti mixed Hodge structure $V_B$, its algebraic de~Rham $L$-vector space $V_{\dR}$ with Hodge filtration $F^\bullet V_{\dR}$, its $2$-adic \'etale Galois representation $V_2$ of $\Gal(\overline{\QQ}/L)$, and the canonical Betti--de~Rham comparison isomorphism
+\[
+  c_V : V_B \otimes_{\QQ} \CC \xrightarrow{\;\sim\;} V_{\dR} \otimes_L \CC.
+\]
+Fixing a $\QQ$-basis of $V_B$ and an $L$-basis of $V_{\dR}$, the matrix $B_V$ representing the inverse comparison isomorphism $c_V^{-1} : V_{\dR} \otimes_L \CC \xrightarrow{\sim} V_B \otimes_{\QQ} \CC$ has entries in $\cP$, and we call $B_V$ an \emph{inverse comparison matrix} for $V$. The effective system $V$ is called \emph{Tate-augmented} if it contains the rank-one Tate system $\QQ(-1) = H^1(\GG_m)$ as a direct summand.
+\end{definition}
+
+Every finite tuple of elements of $\cP$ is captured by such a system, and every effective geometric system admits a compatible path-geometric presentation in top affine degree.
+
+\needspace{5\baselineskip}
+\begin{proposition}[Cohomological exhaustion and top-degree affine presentation]\label{prop:exhaust}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item Every finite subset of $\cP$ is contained in the $k$-linear span of the entries of the inverse comparison matrix $B_V$ of some Tate-augmented effective geometric system $V$ defined over a number field $L \subset k$. In particular, $\cP$ is the directed union of the finitely generated $k$-algebras $k[B_V]$, $\cP[1/\pi]$ is the directed union of the algebras $k[B_V, \pi^{-1}]$, and $\cF$ is the directed union of the fields $k(B_V)$ as $V$ ranges over Tate-augmented effective geometric systems.
+\item For every effective geometric system $V$ over a number field $L \subset k$, all Hodge indices $p, q$ occurring in the Deligne splitting $V_B \otimes_{\QQ} \CC = \bigoplus_{p,q} I^{p,q}(V)$ satisfy $p \ge 0$ and $q \ge 0$.
+\item Every effective geometric system $V$ over $L$ is isomorphic, compatibly in Betti mixed Hodge structures, algebraic filtered de~Rham cohomology, and $2$-adic \'etale cohomology \textup{(}after finite extension of $L$ if needed\textup{)}, to a subquotient of a finite direct sum of top-degree cohomologies $H^{r_i}(A_i, \QQ)(t_i)$ of smooth affine varieties $A_i$ of dimension $r_i$ over a number field with unit local systems and Tate twists $t_i \in \ZZ$. In particular, every effective geometric system is a path-geometric triple over a point in the sense of \cite[Definition~6.7 and Proposition~10.1]{OAI-ZP} and a compatibly presented system over a number field in the sense of \cite[\S8.1]{OAI-M}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), by \cite[Theorem~1.1]{VS15} for real semialgebraic volumes together with the cohomological realization \cite[Lemma~3.1]{Goe26NP}, every effective Kontsevich--Zagier period lies in the $k$-linear span of the entries of $B_{H^n(X, D)}$ for a smooth quasi-projective strict normal crossings pair $(X, D)$ over a number field $L$. Taking finite direct sums of such pairs together with $\QQ(-1) = H^1(\GG_m)$ (whose $1 \times 1$ inverse comparison entry is $2\pi i$ in the standard basis $dt/t$ and unit circle cycle) yields a Tate-augmented effective geometric system $V$ capturing any prescribed finite subset of $\cP$. Conversely, every entry of $B_V$ is an integral of an algebraic de~Rham class on $(X_j, D_j)$ over a relative homology cycle and therefore lies in $\cP$.
+
+For~(2), by Deligne's mixed Hodge theory for smooth quasi-projective varieties and strict normal crossings divisors, the Hodge filtration on $H^a(X, D)$ satisfies $F^0 H^a(X, D) = H^a(X, D)$, and the conjugate filtration likewise has nonnegative indices. Hence every nonzero Deligne $(p, q)$-summand $I^{p,q}(V)$ satisfies $p \ge 0$ and $q \ge 0$.
+
+For~(3), it suffices to treat a single summand $H^a(X, D)$ with $X$ smooth quasi-projective and $D = \bigcup_{\nu=1}^{c} D_\nu$ a strict normal crossings divisor over $L$; passing to connected components (after finite extension of $L$), we may assume $X$ is equidimensional of dimension $n$. By the line-bundle suspension realization \cite[Proposition~2.1]{Goe26NP} (cf.\ \cite[Lemma~8.1]{OAI-M}), $H^a(X, D)$ is isomorphic in all three realizations to a direct summand of $H^{a+c}(R)(c)$ for a smooth quasi-projective variety $R$ over $L$ (again treating connected components separately if needed). Next, by Jouanolou's trick \cite[Lemma~1.5]{Jou73}, there exists an affine-space torsor $\pi : \widetilde{R} \to R$ over $L$ whose total space $\widetilde{R}$ is smooth affine over $L$; pullback $\pi^*$ is an isomorphism on Betti mixed Hodge structures, algebraic de~Rham cohomology, and $2$-adic \'etale cohomology, so $H^{a+c}(R)(c) \cong H^{a+c}(\widetilde{R})(c)$. Let $d = \dim \widetilde{R}$. If $a + c > d$, then $H^{a+c}(\widetilde{R}) = 0$ by Artin's affine vanishing theorem in all three realizations, and the claim is vacuous. If $a + c \le d$, embed $\widetilde{R}$ as a closed subvariety of an affine space $\AAsp^N_L$ and repeatedly intersect with general hyperplanes defined over $L$ (which exist because $L$ is infinite) until obtaining a smooth affine complete intersection $A \subset \widetilde{R}$ of dimension $r = a + c$. By the affine weak Lefschetz theorem (in Betti, algebraic de~Rham, and $2$-adic \'etale cohomology, compatibly with the mixed Hodge structure and Galois action), the restriction map $H^r(\widetilde{R}) \to H^r(A)$ is injective. Thus $H^a(X, D)$ is realized as a compatible subquotient of $H^r(A)(c)$ with $A$ smooth affine of dimension $r$. Taking finite direct sums yields a path-geometric presentation with unit anchors as in \cite[Definition~6.7 and Proposition~10.1]{OAI-ZP}.
+\end{proof}
+
+\subsection{Zariski-Generic Comparison Torsors}\label{subsec:torsors}
+
+For an effective geometric system $V$, let $\MT(V) \subseteq \GL(V_B)$ denote the Mumford--Tate group of the rational mixed Hodge structure $V_B$, defined as the Tannakian group $\Aut^{\otimes}(\omega)$ of tensor automorphisms of the rational Betti fiber functor $\omega$ on the Tannakian subcategory $\langle V_B \rangle^{\otimes}$ of rational mixed Hodge structures generated by $V_B$. The group $\MT(V)$ is a connected linear algebraic group over $\QQ$ (see \cite[proof of Lemma~6.1, p.~17]{OAI-ZP}). Its maximal reductive quotient $G_V^{\red} = \MT(V) / R_u(\MT(V))$ coincides with the Mumford--Tate group $\MT(\Gr^W V)$ of the graded-polarizable direct sum $\Gr^W V$ of pure rational Hodge structures, and is therefore the smallest $\QQ$-algebraic subgroup of $\GL(\Gr^W V_B)$ whose complex points contain the image of the real Deligne torus $h_{\Gr^W V} : \SSdel \to \GL(\Gr^W V_B \otimes_{\QQ} \RR)$ (equivalently, the cocharacter $\mu_V^{\red} : \GG_m \to \GL(\Gr^W V_B \otimes_{\QQ} \CC)$ acting by $t^p$ on $(\Gr^W V)^{p,q}$ together with its complex conjugate $\overline{\mu}_V^{\red}$).
+
+Let $\cI_V = \Isom_k(V_{\dR} \otimes_L k, V_B \otimes_{\QQ} k)$ denote the affine variety of $k$-linear isomorphisms, identified with $\GL_m$ over $k$ ($m = \dim_{\QQ} V_B$) in the chosen bases, so that $B_V \in \cI_V(\CC) = \GL_m(\CC)$. Left multiplication equips $\cI_V$ with a free action of $\MT(V)_k \subseteq \GL(V_B)_k$. The following theorem interlocks the period-monodromy orbit bound \cite{OAI-M} with the path-geometric Mumford--Tate and finite-precision comparison theorems \cite{OAI-ZP} cleanly across all Tate-augmented systems, non-Tate systems, and compatible subquotients.
+
+\begin{theorem}[Genericity of the inverse comparison point in the Mumford--Tate torsor]\label{thm:torsor-gen}
+Let $V$ be an effective geometric system over a number field $L \subset k$, with connected Mumford--Tate group $G_V = \MT(V)$ over $\QQ$ and inverse comparison matrix $B_V \in \cI_V(\CC)$. Let $\cT_V \subseteq \cI_V$ be the Zariski closure of $\{B_V\}$ over $k$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item The variety $\cT_V$ is a left $G_{V,k}$-torsor inside $\cI_V$, and $B_V \in \cT_V(\CC)$ is Zariski-generic over $k$.
+\item In particular, $\trdeg_k k(B_V) = \dim \cT_V = \dim G_V$. Moreover, choosing any point $p_0 \in \cT_V(k)$ \textup{(}which exists since $k$ is algebraically closed\textup{)} identifies $\cT_V \xrightarrow{\sim} G_{V,k}$ via $g p_0 \mapsto g$, inducing $k$-algebra isomorphisms
+\[
+  k[\cT_V] \cong k[G_{V,k}], \qquad k(B_V) \cong k(G_{V,k}).
+\]
+\item If $V$ is a compatible subquotient of an effective geometric system $W$, let $\cI_{W,V} \subseteq \cI_W$ be the closed subvariety of isomorphisms preserving the compatible subquotient flags defining $V$ in Betti and de~Rham realizations. Then $\cT_W \subseteq \cI_{W,V}$, and the canonical restriction morphism $\pi_{W,V} : \cI_{W,V} \to \cI_V$ restricts to a surjective morphism of torsors $\cT_W \twoheadrightarrow \cT_V$ equivariant for the canonical surjection of connected Mumford--Tate groups $\rho_{W,V} : G_W \twoheadrightarrow G_V$. Selecting compatible base points $p_W \in \cT_W(k)$ and $p_V = \pi_{W,V}(p_W) \in \cT_V(k)$ identifies the field inclusion $k(B_V) \hookrightarrow k(B_W)$ with the pullback $k(G_{V,k}) \hookrightarrow k(G_{W,k})$ along $\rho_{W,V}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first establish~(1) and~(2) when $V$ is Tate-augmented (containing $\QQ(-1)$ as a direct summand). By Proposition~\ref{prop:exhaust}(3), $V$ is a path-geometric triple over the point $\Spec(L)$ in the sense of \cite[Definition~6.7]{OAI-ZP}, with a Tate summand included. After replacing $L$ by a finite extension $L' \subset k$ containing $i$ so that the integral Betti lattice is dyadically stable, the entire $2$-adic arithmetic Galois action is trivial modulo $4$ (cf.\ \cite[p.~134]{OAI-ZP}), and its Zariski closure is connected (which leaves both $\cT_V$, defined over $k$, and $G_V = \MT(V)$ unchanged), \cite[Theorem~15.3]{OAI-ZP} applied to the zero-dimensional base $\Spec(L')$ proves that the Zariski closure of the $2$-adic arithmetic Galois image in $\GL(V_B)_{\QQ_2}$ equals $G_{V,\QQ_2}$.
+
+Let $G_{\ar} \subseteq \GL(V_B)$ be the connected $\QQ$-descent of the identity component of the Zariski closure of the $2$-adic Galois image supplied by \cite[Theorem~7.3]{OAI-M}. By the equality $G_{\ar,\QQ_2} = G_{V,\QQ_2}$ inside $\GL(V_B)_{\QQ_2}$ and faithful flatness of $\QQ_2/\QQ$, we have $G_{\ar} = G_V$ as $\QQ$-algebraic subgroups of $\GL(V_B)$. Now \cite[Theorem~7.3]{OAI-M} asserts that every polynomial over $k$ vanishing on $B_V = c_V^{-1}$ vanishes identically on the entire orbit $G_V(\CC) B_V$. Since $\cT_V$ is the $k$-Zariski closure of $\{B_V\}$, it follows that
+\[
+  G_V(\CC) B_V \subseteq \cT_V(\CC),
+\]
+and in particular $\dim \cT_V \ge \dim G_V$.
+
+For the reverse inclusion, write $V_B = V_{0,B} \oplus \QQ(-1)$ where $V_{0,B}$ is the complementary Betti block to the Tate summand $\QQ(-1)$. Because $V$ includes this separate Tate summand, \cite[Lemma~6.1]{OAI-ZP} applies to the augmented product group $G_V \subseteq \GL(V_{0,B}) \times \GL(\QQ(-1)) \subseteq \GL(V_B)$ to show that $G_V = \MT(V)$ is cut out inside the block general linear group as the joint stabilizer of a finite list of rational Hodge vectors $v_1, \dots, v_s$ lying in finitely many tensor representations $\rho_i$ built from nonnegative tensor powers and Tate twists (note that \cite[Lemma~6.1]{OAI-ZP} states the separate Tate block as $\QQ(1)$, and dualizing $\QQ(1) \leftrightarrow \QQ(-1)$ merely replaces its $\GL_1$-scalar by its inverse, both regular on $\GL_1$). By \cite[Theorem~7.6(i)]{OAI-ZP} (equivalently \cite[Theorem~15.5]{OAI-ZP}, applied in the ordinary ultrapower $\cU$ to the standard point $\Spec(L')$ and the standard rational Hodge vectors $v_i$; a standard complex coordinate lying in the ultrapower of $k$ belongs to $k$ by transfer; cf.\ also \cite[Theorem~1.5]{Goe26KZ}), for every rational Hodge vector $v_i$, its comparison image $w_i := \rho_i(c_V)(v_i)$ has algebraic coordinates in the chosen de~Rham basis, i.e., $w_i \in \rho_i(V_{\dR}) \otimes_L k$. Consider the reduced closed $k$-subvariety $\cS_V \subseteq \cI_V$ of block-preserving frames $\sigma \in \Isom_k(V_{0,\dR} \otimes_L k, V_{0,B} \otimes_{\QQ} k) \times \Isom_k(\QQ(-1)_{\dR} \otimes_L k, \QQ(-1)_B \otimes_{\QQ} k)$ defined by the polynomial equations
+\[
+  \rho_i(\sigma)(w_i) = v_i \qquad (i = 1, \dots, s)
+\]
+for $\sigma \in \cI_V$. By construction $B_V = c_V^{-1}$ satisfies these equations, so $B_V \in \cS_V(\CC)$ and hence $\cT_V \subseteq \cS_V$. On the other hand, if $\sigma_1, \sigma_2 \in \cS_V(\CC)$, then $\sigma_1 \sigma_2^{-1} \in \GL(V_B \otimes_{\QQ} \CC)$ fixes every $v_i$, so $\sigma_1 \sigma_2^{-1} \in G_V(\CC)$. Therefore $\cS_V(\CC) = G_V(\CC) B_V$. Combining both inclusions gives
+\[
+  G_V(\CC) B_V \subseteq \cT_V(\CC) \subseteq \cS_V(\CC) = G_V(\CC) B_V.
+\]
+Hence $\cT_V = \cS_V$ is a smooth irreducible $G_{V,k}$-torsor of dimension $\dim G_V$, proving~(1) and~(2) in the Tate-augmented case.
+
+For a general effective geometric system $V$, pass to the Tate-augmented system $V' = V \oplus \QQ(-1)$ and consider the closed direct-summand block subvariety $\cI_{V',V} \subseteq \cI_{V'}$ with projection $\pi_{V',V} : \cI_{V',V} \to \cI_V$. Since $B_{V'} \in \cI_{V',V}(\CC)$, we have $\cT_{V'} \subseteq \cI_{V',V}$. By the Tate-augmented case, $\cT_{V'} = G_{V',k} p'_0$ for a $k$-point $p'_0 \in \cT_{V'}(k)$, and $\pi_{V',V}(\cT_{V'}) = \rho_{V',V}(G_{V',k}) \pi_{V',V}(p'_0) = G_{V,k} p_0$ (with $p_0 = \pi_{V',V}(p'_0) \in \cI_V(k)$) is a single orbit of the algebraic group $G_{V,k}$ acting freely on $\cI_V$, hence a closed $G_{V,k}$-torsor in $\cI_V$ (since $G_{V,k} \subseteq \GL(V_B)_k$ is closed, its right translate $G_{V,k} p_0$ inside $\cI_V \cong \GL(V_B)_k$ is closed). Since $\pi_{V',V}$ is defined over $k$ and maps $B_{V'}$ to $B_V$, the $k$-Zariski closure $\cT_V$ of $\{B_V\}$ satisfies $\cT_V \subseteq G_{V,k} p_0$, while $\pi_{V',V}^{-1}(\cT_V)$ is a closed $k$-subvariety containing $B_{V'}$ and hence $\cT_{V'}$, giving $G_{V,k} p_0 = \pi_{V',V}(\cT_{V'}) \subseteq \cT_V$. Thus $\cT_V = G_{V,k} p_0$ is a $G_{V,k}$-torsor, completing~(1) and~(2) in full generality.
+
+For~(3), if $V$ is a compatible subquotient of $W$, then $B_W$ respects the Betti and de~Rham subquotient flags defining $V$, so $B_W \in \cI_{W,V}(\CC)$ and hence its $k$-Zariski closure satisfies $\cT_W \subseteq \cI_{W,V}$. The induced restriction morphism $\pi_{W,V} : \cI_{W,V} \to \cI_V$ is defined over $k$, maps $B_W$ to $B_V$, and is equivariant for the Tannakian surjection $\rho_{W,V} : G_W \twoheadrightarrow G_V$. Hence $\pi_{W,V}(\cT_W)$ is a closed $G_{V,k}$-orbit containing $B_V$; by the exact same closure argument as in the non-Tate projection step above, $\pi_{W,V}(\cT_W)$ coincides with the $k$-Zariski closure $\cT_V$ of $\{B_V\}$ (so assertions~(1) and~(2), and consequently Lemma~\ref{lem:hodge-jump} below, apply verbatim to every compatible subquotient $V$ of an effective geometric system). Trivializing via $p_W \in \cT_W(k)$ and $p_V = \pi_{W,V}(p_W) \in \cT_V(k)$ identifies $\pi_{W,V}|_{\cT_W}$ with $\rho_{W,V} : G_{W,k} \twoheadrightarrow G_{V,k}$.
+\end{proof}
+
+\begin{remark}[Finite-stage torsor system]\label{rem:torsor-sys}
+In Theorem~\ref{thm:torsor-gen}(2), the algebra $k[B_V]$ of regular functions generated by the entries of $B_V$ is contained in $k[\cT_V] = k[B_V, \det(B_V)^{-1}] \cong k[G_{V,k}]$. When $V$ is Tate-augmented, $\QQ(-1)$ is a direct summand of $V$, so $2\pi i$ occurs as a $1 \times 1$ diagonal block entry of $B_V$ and therefore divides $\det(B_V)$ in $k[B_V]$. Consequently,
+\[
+  k[B_V] \subseteq k[B_V, \pi^{-1}] \subseteq k[\cT_V] \cong k[G_{V,k}] \subset k(B_V) \cong k(G_{V,k}).
+\]
+\end{remark}
+
+\section{Global Pure Transcendence of \texorpdfstring{$\cF/\overline{\QQ}$}{F/Qbar}, Uniform Hodge-Bounded Jumps, and Pure Transcendence Over \texorpdfstring{$\cF_{\MTsub}$}{F\_MT}}\label{sec:pure-trans}
+
+An increasing countable union of rational function fields over $k$ need not in general be purely transcendental over $k$, because successive stages can accumulate infinite algebraic extensions (for example, $\bigcup_{n \ge 1} k(t^{1/2^n})$ is not purely transcendental over $k$ despite rational stages and cyclic degree-$2$ transitions) or fail to admit rational sections. In this section we overcome both obstructions for $\cF = \Frac(\cP)$: Lemma~\ref{lem:hodge-jump} caps all finite algebraic extensions over any fixed stage $k(B_V)$ uniformly by the finite Hodge-cocharacter index $D(V)$, and Lemma~\ref{lem:conn-rat} constructs an explicit rational section for every connected-kernel quotient of linear algebraic groups over $k$. Together these yield global pure transcendence of $\cF/k$ as well as relative algebraic closure and pure transcendence of $\cF$ over the entire infinite mixed Tate period field $\cF_{\MTsub}$.
+
+\subsection{Uniform Hodge-Theoretic Stabilization of Finite Algebraic Jumps}\label{subsec:hodge-jump}
+
+For any connected linear algebraic group $G$ over $\QQ$, let $R_u(G)$ be its unipotent radical and $G^{\red} = G / R_u(G)$ its maximal reductive quotient. Choose a maximal torus $T \subset G^{\red}_k$, with cocharacter lattice $X_*(T)$ and coroot sublattice $Q^\vee \subset X_*(T)$. The algebraic fundamental group of $G^{\red}$ is the finitely generated abelian group
+\[
+  \pi_1(G^{\red}) = X_*(T) / Q^\vee,
+\]
+which is canonically independent of the choice of maximal torus $T$ and functorial for homomorphisms of connected reductive groups over $k$ (cf.\ \cite[Chapter~IV]{Bor91} and \cite[Chapter~23]{Mil17}). Its torsion subgroup is $\pi_1(G^{\der})$, where $G^{\der} = [G^{\red}, G^{\red}]$, and its torsion-free quotient is $X_*(G^{\ab})$, where $G^{\ab} = G^{\red} / G^{\der}$ is the maximal torus quotient of $G$.
+
+If $G = \MT(V)$ is the Mumford--Tate group of a rational mixed Hodge structure $V$, the Hodge cocharacter $\mu_V^{\red} : \GG_m \to G^{\red}_{\CC}$ of $\Gr^W V$ has $G^{\red}(\CC)$-conjugacy class defined over $k$ (since all maximal tori of $G^{\red}_{\CC}$ are conjugate to $T_{\CC}$ and $X_*(T_k) = X_*(T_{\CC})$ is discrete). Conjugating $\mu_V^{\red}$ into $T$ defines a canonical class $[\mu_V] \in \pi_1(G^{\red})$, which is independent of the choice of conjugation because the Weyl group acts trivially on $X_*(T)/Q^\vee$. More generally, for every $\sigma \in \Aut(\CC/\QQ)$, the conjugate cocharacter $\sigma(\mu_V^{\red})$ defines a class $[\sigma(\mu_V)] \in \pi_1(G^{\red})$ depending only on $\sigma|_k$. Let
+\[
+  \Lambda_V := \big\langle [\sigma(\mu_V)] : \sigma \in \Aut(\CC/\QQ) \big\rangle \subseteq \pi_1(G^{\red})
+\]
+be the subgroup generated by the $\Aut(\CC/\QQ)$-orbit of the Hodge cocharacter class.
+
+\begin{lemma}[Uniform Hodge-theoretic bound on finite algebraic jumps]\label{lem:hodge-jump}
+Let $V$ be an effective geometric system with connected Mumford--Tate group $G = \MT(V)$ and comparison field $K = k(B_V) \subset \cF$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item The subgroup $\Lambda_V \subseteq \pi_1(G^{\red})$ has finite index $D(V) := [\pi_1(G^{\red}) : \Lambda_V] < \infty$.
+\item For every larger effective geometric system $W \supseteq V$ with connected Mumford--Tate group $J = \MT(W)$ and surjection $\rho : J \twoheadrightarrow G$, let $N = \ker(\rho)$ and $G' = J / N^\circ$. Then the induced morphism $\bar{\rho} : G' \twoheadrightarrow G$ is a finite central isogeny whose kernel $F = N / N^\circ$ is a finite abelian group of order dividing $D(V)$, and the function field $k(G'_k)$ is precisely the relative algebraic closure of $K = k(G_k)$ inside $k(B_W) = k(J_k)$.
+\item Consequently, the relative algebraic closure $K^*$ of $K$ in $\cF$ is a finite abelian Galois extension of $K$ of degree dividing $D(V)$, and there exists a finite effective geometric system $W_0 \supseteq V$ such that $K^* \subseteq k(B_{W_0})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), since $\pi_1(G^{\red})$ is finitely generated abelian and $\pi_1(G^{\red}) / \pi_1(G^{\red})_{\tors} \cong X_*(G^{\ab})$, it suffices to show that the rational span of the image of $\Lambda_V$ in $X_*(G^{\ab}) \otimes_{\ZZ} \QQ$ is the entire $\QQ$-vector space $X_*(G^{\ab}) \otimes_{\ZZ} \QQ$. Suppose to the contrary that there exists a nonzero character $\chi \in X^*(G^{\ab})$ vanishing on the image of $\Lambda_V$. Then $\chi \circ \sigma(\mu_V^{\red}) = 1$ for every $\sigma \in \Aut(\CC/\QQ)$. In particular, the intersection $\bigcap_{\tau \in \Gal(k/\QQ)} \ker(\tau(\chi)) \subsetneq G^{\ab}$ is a proper $\QQ$-algebraic subgroup whose complex points contain the images of $\mu_V^{\red}$ and $\overline{\mu}_V^{\red}$, hence contain the image of the real Deligne torus $h_{\Gr^W V}(\SSdel)$. Its preimage in $G^{\red} = \MT(\Gr^W V)$ is a proper $\QQ$-algebraic subgroup containing $h_{\Gr^W V}(\SSdel)$, contradicting the minimality of $\MT(\Gr^W V)$. Thus $\Lambda_V \otimes_{\ZZ} \QQ = \pi_1(G^{\red}) \otimes_{\ZZ} \QQ$, so $D(V) = [\pi_1(G^{\red}) : \Lambda_V] < \infty$.
+
+For~(2), let $N = \ker(\rho : J \twoheadrightarrow G)$. Since $N^\circ$ is a connected normal subgroup of $J$ defined over $\QQ$, the quotient $G' = J / N^\circ$ is a connected linear algebraic group over $\QQ$, and $\bar{\rho} : G' \twoheadrightarrow G$ is a surjective homomorphism with finite normal kernel $F = N / N^\circ$. Because $G'$ is connected and $F$ is finite normal, conjugation of $G'$ on $F$ is trivial, so $F$ is central in $G'$ and hence abelian.
+
+We identify $k(G'_k)$ as the relative algebraic closure of $k(G_k)$ inside $k(J_k)$. On one hand, $G'_k \twoheadrightarrow G_k$ is a finite \'etale Galois cover with deck group $F$, so $k(G'_k)/k(G_k)$ is finite abelian Galois of degree $|F|$. On the other hand, the surjection $J_k \twoheadrightarrow G'_k$ has connected kernel $N^\circ_k$. Since $k$ is algebraically closed of characteristic zero, the geometric fibers of $J_k \to G'_k$ are torsors under the connected smooth variety $N^\circ_k$, hence are geometrically integral. By standard algebraic geometry, a dominant morphism of integral varieties over $k$ with geometrically integral generic fiber induces a relatively algebraically closed field extension $k(G'_k) \hookrightarrow k(J_k)$. Thus $k(G'_k)$ is the exact relative algebraic closure of $k(B_V)$ inside $k(B_W)$.
+
+Now bound $|F|$ by $D(V)$. Pass to maximal reductive quotients $\bar{\rho}^{\red} : G'^{\red} \twoheadrightarrow G^{\red}$. In characteristic zero, the connected unipotent radical $R_u(G')$ is torsion-free, so $F \cap R_u(G') = \{1\}$. Therefore $F$ injects into $\ker(\bar{\rho}^{\red})$. Moreover, $\bar{\rho}^{\red}$ is a finite central isogeny of connected reductive groups over $k$, because $\ker(\bar{\rho}^{\red})$ is the image of $F \cdot R_u(G')$ in $G'/R_u(G')$ (indeed $\bar{\rho}(R_u(G')) = R_u(G)$, and the preimage of $R_u(G)$ in $G'$ has identity component $R_u(G')$ since $F$ is finite). Thus $\ker(\bar{\rho}^{\red}) \cong F$. Choose a maximal torus $T' \subset G'^{\red}_k$ mapping onto a maximal torus $T \subset G^{\red}_k$. Because the finite central subgroup $\ker(\bar{\rho}^{\red})$ lies in every maximal torus of $G'^{\red}_k$, the restriction $T' \twoheadrightarrow T$ is a finite isogeny of split tori with the same kernel $F$, so its induced injection on cocharacter lattices satisfies $[X_*(T) : \bar{\rho}_*(X_*(T'))] = |F|$. Because a central isogeny of connected reductive groups induces an isomorphism on coroot lattices $\bar{\rho}_*(Q^\vee(G'^{\red}, T')) = Q^\vee(G^{\red}, T)$ (see \cite[Chapter~IV]{Bor91} and \cite[Chapter~23]{Mil17}), passing to quotients by the coroot lattices shows that
+\[
+  \bar{\rho}_* : \pi_1(G'^{\red}) \hookrightarrow \pi_1(G^{\red})
+\]
+is injective of index $[\pi_1(G^{\red}) : \bar{\rho}_*(\pi_1(G'^{\red}))] = |F|$. Because $J = \MT(W)$ surjects onto $G = \MT(V)$ compatibly with the Hodge morphisms on $\Gr^W$, the Hodge cocharacter $\mu_W^{\red}$ projects to $\mu_V^{\red}$ and every conjugate $\sigma(\mu_W^{\red})$ projects to $\sigma(\mu_V^{\red})$. Passing to $G'^{\red} = (J/N^\circ)^{\red}$, each class $[\sigma(\mu_V)] \in \pi_1(G^{\red})$ lies in the image $\bar{\rho}_*(\pi_1(G'^{\red}))$. Hence $\Lambda_V \subseteq \bar{\rho}_*(\pi_1(G'^{\red})) \subseteq \pi_1(G^{\red})$, which immediately forces $|F|$ to divide $[\pi_1(G^{\red}) : \Lambda_V] = D(V)$.
+
+For~(3), as $W$ varies over the directed system of all effective geometric systems containing $V$, the relative algebraic closures $K_W = k(G'_k)$ of $K$ in $k(B_W)$ form a directed family of finite abelian extensions of $K$ of degree uniformly bounded by $D(V)$. Choosing $W_0 \supseteq V$ attaining the maximum degree $[K_{W_0} : K] \le D(V)$ gives $K_W = K_{W_0}$ for all $W \supseteq W_0$, so $K^* = K_{W_0}$ is a finite abelian Galois extension of $K$ of degree dividing $D(V)$.
+\end{proof}
+
+\subsection{Rational Sections and Pure Transcendence of Connected-Kernel Quotients}\label{subsec:conn-rat}
+
+\begin{lemma}[Pure transcendence of connected-kernel quotients]\label{lem:conn-rat}
+Let $\rho : H \twoheadrightarrow G$ be a surjective homomorphism of connected linear algebraic groups over $k = \overline{\QQ}$ whose kernel $N = \ker(\rho)$ is connected. Then $\rho$ admits a rational section over $k$, and the induced field extension $k(H) / k(G)$ is purely transcendental of transcendence degree $\dim N$.
+\end{lemma}
+
+\begin{proof}
+We first verify that $k(H)/k(G)$ is purely transcendental whenever $\rho : H \to G$ admits a rational section $s : U \to H$ defined on a nonempty Zariski-open subset $U \subseteq G$. Indeed, the morphism
+\[
+  \Psi : N \times_k U \longrightarrow \rho^{-1}(U), \qquad (n, u) \longmapsto n \cdot s(u),
+\]
+is an isomorphism of $k$-varieties with inverse $h \mapsto (h \cdot s(\rho(h))^{-1}, \rho(h))$, compatible with the projections to $U$. Since $N$ is a connected linear algebraic group over the algebraically closed field $k$ of characteristic zero, $N$ is a rational variety over $k$ (by the Chevalley--Bruhat big-cell decomposition of a Levi factor together with the isomorphism of $R_u(N)$ with affine space via the exponential map; see \cite[Corollary~14.14]{Bor91}). Hence $k(N \times_k U) \cong k(G)(t_1, \dots, t_{\dim N})$ is purely transcendental over $k(G)$ of transcendence degree $\dim N$.
+
+It remains to construct a rational section $s : U \to H$ of $\rho : H \twoheadrightarrow G$. By Mostow's Levi decomposition in characteristic zero, $H = U_H \rtimes L_H$, where $U_H = R_u(H)$ is the unipotent radical and $L_H \subset H$ is a connected reductive Levi subgroup. Since $\rho$ is surjective, $U_G := \rho(U_H) = R_u(G)$ and $L_G := \rho(L_H)$ is a connected reductive Levi subgroup of $G$, giving $G = U_G \rtimes L_G$ compatibly with $\rho$. It therefore suffices to construct rational sections separately for $\rho|_{U_H} : U_H \twoheadrightarrow U_G$ and $\rho|_{L_H} : L_H \twoheadrightarrow L_G$: multiplying them on the product open yields a rational section of $\rho$.
+
+For the unipotent radicals, $\rho|_{U_H} : U_H \twoheadrightarrow U_G$ induces a surjective Lie algebra homomorphism $\Lie(U_H) \twoheadrightarrow \Lie(U_G)$. Choosing a $k$-linear splitting $\sigma_u : \Lie(U_G) \to \Lie(U_H)$ and conjugating by the exponential isomorphism $\exp : \Lie(U) \xrightarrow{\sim} U$ (an isomorphism of $k$-varieties in characteristic zero) gives a global morphism $s_u = \exp \circ \sigma_u \circ \log : U_G \to U_H$ with $\rho \circ s_u = \id_{U_G}$.
+
+For the Levi factors, set $N_{\red} := \ker(\rho|_{L_H} : L_H \twoheadrightarrow L_G)$. We check first that $N_{\red}$ is connected. Because $N = \ker(\rho)$ is connected, its unipotent radical is $U_N = N \cap U_H$ (indeed $N \cap U_H$ is a normal unipotent subgroup of $N$, and $N / (N \cap U_H)$ injects into $H / U_H \cong L_H$ as a closed normal subgroup of a reductive group, hence is reductive; moreover its image in $L_G = G/U_G$ is trivial, so the projection $H \twoheadrightarrow L_H$ restricts to a surjection $N \twoheadrightarrow N_{\red}$ with kernel $N \cap U_H$). As the homomorphic image of the connected group $N$, the reductive group $N_{\red}$ is connected.
+
+Now choose a maximal torus $T_N \subset N_{\red}$ and extend it to a maximal torus $T_H \subset L_H$. Then $T_G := \rho(T_H)$ is a maximal torus of $L_G$. Consider the kernel $T_H \cap N_{\red} = \ker(\rho|_{T_H} : T_H \twoheadrightarrow T_G)$. Every element of $T_H \cap N_{\red}$ lies in $N_{\red}$ and commutes with $T_N \subseteq T_H$, so
+\[
+  T_N \subseteq T_H \cap N_{\red} \subseteq C_{N_{\red}}(T_N).
+\]
+Because $N_{\red}$ is a connected reductive group over $k$, the centralizer of its maximal torus $T_N$ equals $T_N$ itself \cite[Corollary~13.17]{Bor91}. Therefore $T_H \cap N_{\red} = T_N$ is connected. A surjective homomorphism of split algebraic tori $T_H \twoheadrightarrow T_G$ with connected kernel induces a split short exact sequence of free abelian cocharacter lattices $0 \to X_*(T_N) \to X_*(T_H) \to X_*(T_G) \to 0$, and therefore admits a homomorphism section $s_T : T_G \to T_H$ with $\rho \circ s_T = \id_{T_G}$.
+
+Next, choose a Borel subgroup $B_H \subset L_H$ containing $T_H$ and its opposite Borel subgroup $B_H^- \subset L_H$ with $B_H \cap B_H^- = T_H$, and write $U_H^+ = R_u(B_H)$ and $U_H^- = R_u(B_H^-)$. Their images $B_G = \rho(B_H)$, $B_G^- = \rho(B_H^-)$, $U_G^+ = \rho(U_H^+)$, and $U_G^- = \rho(U_H^-)$ form opposite Borel subgroups and unipotent radicals of $L_G$ with $B_G \cap B_G^- = T_G$. Just as above, the surjective homomorphisms of connected unipotent groups $U_H^\pm \twoheadrightarrow U_G^\pm$ admit global regular sections $s_\pm : U_G^\pm \to U_H^\pm$ via linear splittings of their Lie algebras and the exponential map. By the Bruhat big-cell theorem \cite[Proposition~14.21(iii)]{Bor91}, multiplication defines an open immersion
+\[
+  \Omega_G := U_G^- \times_k T_G \times_k U_G^+ \hookrightarrow L_G
+\]
+onto a nonempty Zariski-open subset $\Omega_G \subseteq L_G$. The morphism
+\[
+  s_L : \Omega_G \longrightarrow L_H, \qquad u^- t u^+ \longmapsto s_-(u^-)\,s_T(t)\,s_+(u^+),
+\]
+is a regular morphism satisfying $\rho \circ s_L = \id_{\Omega_G}$, hence a rational section of $\rho|_{L_H}$. Combining $s_u$ and $s_L$ yields a rational section of $\rho : H \twoheadrightarrow G$ and completes the proof.
+\end{proof}
+
+\subsection{Global Pure Transcendence of \texorpdfstring{$\cF/\overline{\QQ}$}{F/Qbar}}\label{subsec:global-rat}
+
+\begin{theorem}[Global pure transcendence of the period field]\label{thm:global-rat}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item The period field $\cF = \Frac(\cP)$ is purely transcendental over $k = \overline{\QQ}$ of countably infinite transcendence degree:
+\[
+  \cF \cong_k k(t_1, t_2, t_3, \dots).
+\]
+\item The elements $\pi$ and $\log 2$ may be prescribed as two of the coordinate variables in a pure transcendence basis of $\cF/k$; in particular, $\cF$ is purely transcendental over $k(\pi, \log 2)$ and over $k(\pi)$.
+\item For every effective geometric system $V$ with comparison field $K = k(B_V)$ and Mumford--Tate group $G = \MT(V)$, the relative algebraic closure $K^*$ of $K$ in $\cF$ is a finite abelian Galois extension of $K$ of degree dividing $D(V) = [\pi_1(G^{\red}) : \Lambda_V]$, and $\cF$ is purely transcendental over $K^*$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $V_0 = \QQ(-1) \oplus H^1(\GG_m, \{1, 2\})$ be the joint effective system of the Tate line and the Kummer extension $0 \to \QQ(0) \to H^1(\GG_m, \{1, 2\}) \to \QQ(-1) \to 0$. Its periods generate $K_0 = k(B_{V_0}) = k(\pi, \log 2)$, and its connected Mumford--Tate group is $G_0 = \GG_a \rtimes \GG_m$, where $\GG_m = \MT(\QQ(-1))$ acts by weight $1$ on $\QQ(-1)$ and by the inverse Tate action (weight $-1$) on the unipotent radical $\GG_a = \Hom(\QQ(-1), \QQ(0))$. We have $G_0^{\red} = \GG_m$, so $\pi_1(G_0^{\red}) = \ZZ$, and the Hodge cocharacter of $\QQ(-1)$ maps to the primitive generator $1 \in \ZZ$. Hence $D(V_0) = [\ZZ : \ZZ] = 1$. By Lemma~\ref{lem:hodge-jump}(3), $K_0^* = K_0 = k(\pi, \log 2)$ is already relatively algebraically closed in $\cF$ (and by the same computation on $\QQ(-1)$ alone, $k(\pi)$ is already relatively algebraically closed in $\cF$).
+
+Because the collection of all smooth quasi-projective strict normal crossings pairs over number fields is countable up to isomorphism, we may choose a cofinal ascending chain of effective geometric systems
+\[
+  V_0 \subseteq V_1 \subseteq V_2 \subseteq \cdots
+\]
+(starting at $V_0 = \QQ(-1) \oplus H^1(\GG_m, \{1, 2\})$ for~(1)--(2), or at an arbitrary effective geometric system $V_0 = V$ with $V_1 \supseteq V \oplus \QQ(-1)$ for~(3)) such that $\cF = \bigcup_{m=0}^{\infty} k(B_{V_m})$. For each $m \ge 0$, apply Lemma~\ref{lem:hodge-jump}(3) to obtain the stabilized relative algebraic closure $L_m := k(B_{V_m})^*$ inside $\cF$, and choose a finite system $W_m \supseteq V_m$ with $L_m \subseteq k(B_{W_m})$. Passing recursively to a subsequence (replacing $V_{m+1}$ by $V_{m+1} \oplus W_m$) preserves cofinality while ensuring $W_m \subseteq V_{m+1} \subseteq W_{m+1}$ and $L_m \subseteq k(B_{V_{m+1}}) \subseteq L_{m+1}$.
+
+Fix any $m \ge 0$. By Lemma~\ref{lem:hodge-jump}(2)--(3), $L_m = k(H_{m,k})$ is the function field of the connected linear algebraic group $H_m = \MT(W_m) / K_m^\circ$ where $K_m = \ker(\MT(W_m) \twoheadrightarrow \MT(V_m))$. Because $W_m \subseteq V_{m+1} \subseteq W_{m+1}$, composing the surjection $\MT(W_{m+1}) \twoheadrightarrow \MT(W_m)$ with the quotient $\MT(W_m) \twoheadrightarrow H_m$ yields a surjection whose kernel contains $K_{m+1}^\circ = \ker(\MT(W_{m+1}) \twoheadrightarrow \MT(V_{m+1}))^\circ$, hence induces a surjection of connected linear algebraic groups $H_{m+1} \twoheadrightarrow H_m$ matching the field inclusion $L_m \subseteq L_{m+1}$. Let $N_m = \ker(H_{m+1} \twoheadrightarrow H_m)$. Because $L_m = k(H_{m,k})$ is relatively algebraically closed in $\cF$ and hence in $L_{m+1} = k(H_{m+1,k})$, the finite abelian isogeny $H_{m+1}/N_m^\circ \twoheadrightarrow H_m$ must have degree $1$, meaning $N_m = N_m^\circ$ is connected.
+
+By Lemma~\ref{lem:conn-rat}, each step $L_{m+1} / L_m$ is purely transcendental of finite transcendence degree $d_m = \dim N_m$: there exist elements $x_{m,1}, \dots, x_{m,d_m} \in L_{m+1}$ algebraically independent over $L_m$ such that $L_{m+1} = L_m(x_{m,1}, \dots, x_{m,d_m})$. Concatenating the finite tuples $(x_{m,1}, \dots, x_{m,d_m})$ over all $m \ge 0$ yields a family $\cB$ of elements of $\cF$ generating $\cF$ over $L_0$. Because any algebraic relation among finitely many elements of $\cB$ over $L_0$ involves only elements belonging to some finite stage $L_M$, induction on $M$ shows that $\cB$ is algebraically independent over $L_0$. Thus $\cF = L_0(\cB)$ is purely transcendental over $L_0$.
+
+Taking $V_0 = V$ establishes~(3). Taking $V_0 = \QQ(-1) \oplus H^1(\GG_m, \{1, 2\})$ gives $L_0 = k(\pi, \log 2)$ with $\pi$ and $\log 2$ algebraically independent over $k$ (since $\dim G_0 = 2$), establishing~(2) and pure transcendence of $\cF/k$. Finally, for any finite set $S$ of rational primes, consider the Tate-augmented Kummer system $K_S = \QQ(-1) \oplus \bigoplus_{p \in S} H^1(\GG_m, \{1, p\})$. Each summand $H^1(\GG_m, \{1, p\})$ is an extension of $\QQ(-1)$ by $\QQ(0)$ whose class in $\Ext^1_{\MHS}(\QQ(-1), \QQ(0)) \cong \Ext^1_{\MHS}(\QQ(0), \QQ(1)) \cong \CC^\times \otimes_{\ZZ} \QQ$ is the class of $p$. Because distinct rational primes are multiplicatively independent in $\QQ^\times$, their extension classes are $\QQ$-linearly independent, so the unipotent radical of $\MT(K_S)$ has dimension $|S|$ and $\MT(K_S) \cong \GG_a^{|S|} \rtimes \GG_m$ has dimension $|S| + 1$. By Theorem~\ref{thm:torsor-gen}(2), $\trdeg_k k(\pi, \log p : p \in S) = |S| + 1$; thus $\pi$ and $\{\log p : p \text{ prime}\}$ are algebraically independent over $k$ directly from Theorem~\ref{thm:torsor-gen} (and each $\log p = \int_1^p dt/t$ lies in $\cP$), so $\trdeg_k \cF$ is countably infinite, proving~(1).
+\end{proof}
+
+\subsection{Relative Algebraic Closure and Pure Transcendence Over Mixed Tate Period Fields}\label{subsec:mt-pure}
+
+Call a compatible subquotient $T$ of an effective geometric system over a number field $L \subset k$ a \emph{mixed Tate system} if its rational mixed Hodge structure $T_B$ is mixed Tate, meaning that every weight-graded quotient $\Gr^W_{2m} T_B$ is a finite direct sum of copies of $\QQ(-m)$ and $\Gr^W_{2m+1} T_B = 0$. Let $\cD$ be any directed family (under finite direct sums) of Tate-augmented mixed Tate systems over number fields, and let $\cF_{\cD} := \bigcup_{T \in \cD} k(B_T) \subset \cF$ be the subfield generated over $k$ by their periods. Two canonical choices are the rational mixed Tate period field $\cF_{\MTsub}(\QQ)$ (using all Tate-augmented mixed Tate systems defined over $\QQ$, which contains $k$, $\pi$, $\log p$ for all primes $p$, and all multiple zeta values including every odd zeta value $\zeta(2m+1)$ by \cite{Bro12}) and the full mixed Tate period field $\cF_{\MTsub} := \cF_{\MTsub}(k)$ (using all Tate-augmented mixed Tate systems over number fields).
+
+\begin{theorem}[Relative algebraic closure and pure transcendence over $\cF_{\cD}$]\label{thm:mt-pure}
+Let $\cD$ be any directed family of Tate-augmented mixed Tate systems over number fields \textup{(}in particular $\cF_{\cD} = \cF_{\MTsub}(\QQ)$ or $\cF_{\cD} = \cF_{\MTsub}$\textup{)}.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item The subfield $\cF_{\cD}$ is relatively algebraically closed in $\cF$. In particular, this recovers $\pi^{1/n} \notin \cF$ for every integer $n \ge 2$ \textup{(}cf.\ \cite{Goe26NP}\textup{)}, and shows that no nontrivial radical of any element of $\cF_{\cD}$ outside $\cF_{\cD}$ lies in $\cF$.
+\item The extension $\cF_{\cD} / k$ is purely transcendental. For $\cF_{\MTsub}(\QQ)$ and $\cF_{\MTsub}$, the transcendence degree over $k$ is countably infinite, and $\{\pi\} \cup \{\log p : p \text{ prime}\}$ extends simultaneously to nested pure transcendence bases of $\cF_{\MTsub}(\QQ)/k$, $\cF_{\MTsub}/k$, and $\cF/k$.
+\item The full period field $\cF$ is purely transcendental over $\cF_{\cD}$ of countably infinite transcendence degree. Consequently, any pure transcendence basis of $\cF_{\cD} / k$ extends to a pure transcendence basis of $\cF / k$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $T \in \cD$ be any Tate-augmented mixed Tate system with Mumford--Tate group $G_T = \MT(T)$. Because every weight-graded piece of $T_B$ is a direct sum of Tate twists $\QQ(-m)$, the reductive quotient $G_T^{\red}$ acts faithfully on $\QQ(-1)$ and equals $\GG_m$, so $G_T = U_T \rtimes \GG_m$ with $U_T = R_u(G_T)$ connected unipotent. As in the proof of Theorem~\ref{thm:global-rat}, $\pi_1(G_T^{\red}) = \pi_1(\GG_m) = \ZZ$ is generated by the primitive Hodge cocharacter class $[\mu_{\QQ(-1)}] = 1$, so $D(T) = 1$. Applying the proof of Lemma~\ref{lem:hodge-jump} directly with target $T$ and every larger ambient effective geometric system $W$ containing $T$ as a compatible subquotient (via Theorem~\ref{thm:torsor-gen}(3)) shows that $k(B_T)$ is already relatively algebraically closed in $k(B_W)$, hence in $\cF$, for every $T \in \cD$. Taking the directed union over all $T \in \cD$ proves~(1). In particular, since $k(\pi) = k(B_{\QQ(-1)})$ is already relatively algebraically closed in $\cF$ and $\pi$ is transcendental over $k$, the polynomial $X^n - \pi$ is irreducible over $k(\pi)$ and has no root in $\cF$ for any $n \ge 2$ (recovering the $\pi^{1/n}$ case of \cite{Goe26NP}).
+
+For~(2), because there are only countably many isomorphism classes of effective geometric systems over number fields and each has at most countably many compatible subquotients (since $V_B$ is finite-dimensional over $\QQ$ and $V_{\dR}$ is finite-dimensional over a number field), $\cD$ admits a countable cofinal ascending chain $T_0 \subseteq T_1 \subseteq \cdots$. The initial field $k(B_{T_0}) \cong k(G_{T_0,k})$ is purely transcendental over $k$ by Lemma~\ref{lem:conn-rat} applied to $G_{T_0} \twoheadrightarrow \{1\}$. Since each $k(B_{T_m})$ is already relatively algebraically closed in $\cF$ by~(1), every transition surjection $\MT(T_{m+1}) \twoheadrightarrow \MT(T_m)$ has connected kernel. Applying Lemma~\ref{lem:conn-rat} step by step and concatenating bases proves that $\cF_{\cD} / k$ is purely transcendental. When $\cF_{\cD}$ is $\cF_{\MTsub}(\QQ)$ or $\cF_{\MTsub}$, consider the Kummer sub-directed family $\cD_0 \subset \cD$ of finite direct sums $K_S = \QQ(-1) \oplus \bigoplus_{p \in S} H^1(\GG_m, \{1, p\})$ over finite sets $S$ of rational primes. As verified at the end of the proof of Theorem~\ref{thm:global-rat}, $\trdeg_k k(B_{K_S}) = |S| + 1$ for every finite $S$, so $k(B_{K_S}) = k(\pi, \log p : p \in S)$ is freely generated over $k$ and $\{\pi\} \cup \{\log p : p \text{ prime}\}$ is a pure transcendence basis of $\cF_{\cD_0}/k$. Running the stabilizing-kernel argument of part~(3) below first with $\cD_0$ and a cofinal chain exhausting $\cF_{\MTsub}(\QQ)$ proves that $\cF_{\MTsub}(\QQ) / \cF_{\cD_0}$ is purely transcendental, and running it again with $\cD_{\MTsub}(\QQ)$ and a cofinal chain exhausting $\cF_{\MTsub}$ proves that $\cF_{\MTsub} / \cF_{\MTsub}(\QQ)$ is purely transcendental. Together with part~(3) for $\cF/\cF_{\MTsub}$, this exhibits a nested chain of pure transcendence extensions $\cF_{\cD_0} \subset \cF_{\MTsub}(\QQ) \subset \cF_{\MTsub} \subset \cF$, so $\{\pi\} \cup \{\log p : p \text{ prime}\}$ extends simultaneously to nested pure transcendence bases of $\cF_{\MTsub}(\QQ)/k$, $\cF_{\MTsub}/k$, and $\cF/k$. This proves~(2).
+
+For~(3), take a cofinal ascending chain of stabilized finite subfields $k(\pi) = L_0 \subset L_1 \subset L_2 \subset \cdots$ with $\bigcup_{m=0}^{\infty} L_m = \cF$ as constructed in the proof of Theorem~\ref{thm:global-rat} (or inside $\cF_{\cD}$ when extending from $\cD_0$ to $\cD$), where each $L_m = k(H_{m,k})$ is relatively algebraically closed in $\cF$, realized as the quotient $H_m = \MT(W_m) / K_m^\circ$ of a Tate-augmented effective geometric system $W_m$ with $W_0 \subseteq W_1 \subseteq \cdots$ (when the chain consists of mixed Tate subquotients $T_m$, one simply takes $H_m = \MT(T_m)$ directly, equivalently the quotient of an ambient effective group by the kernel of projection onto $\MT(T_m)$, which is connected by~(1)), and each transition map $H_{m+1} \twoheadrightarrow H_m$ has connected kernel $N_m$.
+
+Fix $m \ge 0$ and abbreviate $L = L_m$, $L' = L_{m+1}$, $H = H_m$, $H' = H_{m+1}$, and $N = N_m = \ker(H' \twoheadrightarrow H)$. For any $T \in \cD$ with Mumford--Tate group $G_T = U_T \rtimes \GG_m$ and comparison field $F_T = k(B_T)$, form the joint system $W_{m+1} \oplus T$, and let $H(L' T)$ (respectively $H(L T)$) denote the image of $\MT(W_{m+1} \oplus T)$ inside $H' \times G_T$ (respectively $H \times G_T$). By Theorem~\ref{thm:torsor-gen}(3), we have $k(H(L' T)_k) = L' \cdot F_T$ and $k(H(L T)_k) = L \cdot F_T$, with a canonical surjection $\pi_T : H(L' T) \twoheadrightarrow H(L T)$. Define
+\[
+  K_T := \ker\bigl(\pi_T : H(L' T) \twoheadrightarrow H(L T)\bigr).
+\]
+
+We establish three structural properties of the family $\{K_T\}_{T \in \cD}$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \emph{Inclusion in $N$ and monotonicity:} An element $(h', g_T) \in H(L' T) \subseteq H' \times G_T$ lies in $K_T$ if and only if $h' \in N = \ker(H' \twoheadrightarrow H)$ and $g_T = 1$. Thus the first projection identifies $K_T$ with a closed subgroup of $N$. Whenever $T_1 \subseteq T_2$ in $\cD$, the natural projection $H(L' T_2) \twoheadrightarrow H(L' T_1)$ maps $K_{T_2}$ into $K_{T_1}$, so as closed subgroups of $N$ we have $K_{T_2} \subseteq K_{T_1} \subseteq N$.
+\item \emph{Connectedness of $K_T$:} Let $M_T := \ker(H(L' T) \twoheadrightarrow H)$. Because $L = k(H_k)$ is relatively algebraically closed in $\cF$, it is relatively algebraically closed in $L' \cdot F_T = k(H(L' T)_k)$, so $M_T$ is connected. Now consider the restriction of the second projection $\pr_2 : M_T \to G_T$. Every element $(h', g_T) \in M_T$ has $h' \in N$, hence lies in the kernel of the Tate character on $\QQ(-1)$ present in $H$. Since $H(L' T)$ is a quotient of $\MT(W_{m+1} \oplus T)$, both $h'$ and $g_T$ act on $\QQ(-1)$ by the same Tate character $\chi_{\pi} : G_T \twoheadrightarrow \GG_m$; therefore $g_T$ lies in the kernel of the Tate character on $G_T$, which equals the unipotent radical $U_T = \ker(G_T \twoheadrightarrow \GG_m)$. Thus $Q_T := \pr_2(M_T) \subseteq U_T$ is a connected unipotent group, and $K_T = \ker(\pr_2|_{M_T} : M_T \twoheadrightarrow Q_T)$. Let $F_T^{\conn} := K_T / K_T^\circ$. Then the connected linear algebraic group $\overline{M}_T := M_T / K_T^\circ$ maps surjectively onto the unipotent group $Q_T$ with finite kernel $F_T^{\conn}$. Any Levi subgroup $H_0 \subset \overline{M}_T$ is connected reductive; its image in the unipotent group $Q_T$ must be trivial, so $H_0 \subseteq F_T^{\conn}$ is finite and connected, forcing $H_0 = \{1\}$. Therefore $\overline{M}_T$ is unipotent in characteristic zero, hence torsion-free, so its finite subgroup $F_T^{\conn}$ is trivial. Thus $K_T = K_T^\circ$ is connected.
+\item \emph{Stabilization and pure transcendence of $L' \cdot \cF_{\cD} / L \cdot \cF_{\cD}$:} Since $\{K_T\}_{T \in \cD}$ is a downward-directed family of connected closed subgroups of the finite-dimensional algebraic group $N$, there exists $T_0 \in \cD$ achieving the minimum dimension $d_m := \min_{T \in \cD} \dim K_T$. For every $T \supseteq T_0$ in $\cD$, the inclusion $K_T \subseteq K_{T_0}$ of connected groups of equal dimension is an equality $K_T = K_{T_0}$. Applying Lemma~\ref{lem:conn-rat} to the connected-kernel surjection $H(L' T_0) \twoheadrightarrow H(L T_0)$ yields elements $y_{m,1}, \dots, y_{m,d_m} \in L' \cdot F_{T_0}$ such that
+\[
+  L' \cdot F_{T_0} = (L \cdot F_{T_0})(y_{m,1}, \dots, y_{m,d_m}).
+\]
+For every larger $T \supseteq T_0$ in $\cD$, we have $L' \cdot F_T = (L' \cdot F_{T_0}) \cdot F_T = (L \cdot F_T)(y_{m,1}, \dots, y_{m,d_m})$, while simultaneously
+\[
+  \trdeg_{L \cdot F_T}(L' \cdot F_T) = \dim H(L' T) - \dim H(L T) = \dim K_T = \dim K_{T_0} = d_m.
+\]
+Because $d_m$ generators generate a field extension of transcendence degree $d_m$, the tuple $(y_{m,1}, \dots, y_{m,d_m})$ is algebraically independent over $L \cdot F_T$ for every $T \supseteq T_0$. Passing to the directed union over all $T \supseteq T_0$ in $\cD$ shows that $(y_{m,1}, \dots, y_{m,d_m})$ is algebraically independent over $L \cdot \cF_{\cD}$ and generates $L' \cdot \cF_{\cD}$ over $L \cdot \cF_{\cD}$.
+\end{enumerate}
+
+Since $L_0 \cdot \cF_{\cD} = k(\pi) \cdot \cF_{\cD} = \cF_{\cD}$ and $\bigcup_{m=0}^{\infty} (L_m \cdot \cF_{\cD}) = \cF$, concatenating the tuples $(y_{m,1}, \dots, y_{m,d_m})$ across all $m \ge 0$ produces a pure transcendence basis of $\cF / \cF_{\cD}$. Finally, to see that $\trdeg_{\cF_{\cD}} \cF$ is countably infinite, pick $s$ pairwise distinct primes $p_1, \dots, p_s$ and CM elliptic curves $E_i/k$ with CM by the linearly disjoint imaginary quadratic fields $K_i = \QQ(\sqrt{-p_i})$. On the multiquadratic compositum $E = K_1 \cdots K_s$, the CM-type indicators of $E_1, \dots, E_s$ are $(1 + \epsilon_i)/2$ for the $s$ distinct nontrivial quadratic characters $\epsilon_i$ of $\Gal(E/\QQ)$, which together with the constant function $1$ are linearly independent by character orthogonality. Hence the reductive quotient of $\MT(\bigoplus_{i=1}^s H^1(E_i))$ has dimension $s + 1$, whereas every $T \in \cD$ has $\dim G_T^{\red} = 1$. Because a surjection of connected linear algebraic groups maps unipotent radicals onto unipotent radicals, for any $T \in \cD$ the projection $\MT(T \oplus \bigoplus_{i=1}^s H^1(E_i)) \twoheadrightarrow G_T$ induces a surjection of reductive quotients of kernel dimension at least $s$, yielding $\trdeg_{\cF_{\cD}} \cF \ge s$ for every $s \ge 1$. This completes the proof of Theorem~\ref{thm:mt-pure} and hence of Theorem~\ref{thm:pure-trans}.
+\end{proof}
+
+\section{Polynomial Models, Laurent Big-Cell Models, Units of \texorpdfstring{$\cP[1/\pi]$}{P[1/pi]}, and Exact CM-Factorization of \texorpdfstring{$\pi^r$}{pi\^{}r}}\label{sec:cm-fact}
+
+We now turn from the period field $\cF$ to the finer ring structure of $\cP$ and $\cP[1/\pi]$. We show that every finitely generated $k$-subalgebra of $\cP$ embeds into a polynomial ring over $k$ (and of $\cP[1/\pi]$ into a Laurent polynomial ring over $k$), recover $\cP^\times = k^\times$, and establish the complete classification of all units of $\cP[1/\pi]$ and all divisors of $\pi^r$ in $\cP$ via weight-$1$ CM abelian periods.
+
+\subsection{Effective Polynomial and Laurent Big-Cell Embeddings}\label{subsec:poly-models}
+
+\begin{theorem}[Polynomial and Laurent big-cell embeddings]\label{thm:poly-embed}
+Let $V$ be any Tate-augmented effective geometric system over a number field $L \subset k$, with connected Mumford--Tate group $G = \MT(V)$ and inverse comparison matrix $B_V$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Effective polynomial embedding.} There exist an integer $N \ge 1$ and an injective $k$-algebra homomorphism
+\[
+  \iota_V : k[B_V] \hookrightarrow k[x_1, \dots, x_N].
+\]
+In particular, every finitely generated $k$-subalgebra of $\cP$ embeds into a polynomial ring over $k$ in finitely many variables, and every element of $k[B_V] \setminus k$ has positive total degree under $\iota_V$.
+\item \emph{Laurent big-cell embedding.} There exist integers $r, s \ge 0$ and an injective $k$-algebra homomorphism
+\[
+  \lambda_V : k[\cT_V] \cong k[G_k] \hookrightarrow k[x_1^{\pm 1}, \dots, x_r^{\pm 1}, y_1, \dots, y_s],
+\]
+which in particular embeds $k[B_V, \pi^{-1}]$ into a Laurent polynomial ring over $k$ such that every transcendental element $a \in k[B_V, \pi^{-1}] \setminus k$ has nonconstant image.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), fix the connected linear algebraic group $G = \MT(V) \subseteq \GL(V_B)$ over $\QQ$, and identify $k[\cT_V] \cong k[G_k]$ via a base point $p_0 \in \cT_V(k)$ as in Theorem~\ref{thm:torsor-gen}(2). Under this identification, the matrix entries of $B_V$ correspond to the regular functions $g \mapsto (g p_0)_{ij}$ on $G_k$.
+
+First, consider the additive one-parameter subgroups $\phi_\alpha : \GG_a \to G_k$ given by $\phi_\alpha(t) = \exp(t X_\alpha)$ for nilpotent elements $X_\alpha \in \Lie(G_k)$. On the representation $V_B \otimes_{\QQ} k$, each matrix $\phi_\alpha(t) = \sum_{j=0}^{m-1} \frac{t^j}{j!} X_\alpha^j$ is polynomial in $t$. The subgroup of $G_k$ generated by all additive one-parameter subgroups contains both the unipotent radical $R_u(G_k)$ and the derived subgroup $H^{\der}$ of a Levi factor $H \subset G_k$ (since a connected semisimple group over $k$ is generated by its root subgroups $\GG_a$).
+
+Second, consider the Deligne Hodge cocharacter $\mu_V : \GG_m \to \GL(V_B \otimes_{\QQ} \CC)$ acting by $t^p$ on each Deligne summand $I^{p,q}(V)$. Because the Deligne splitting is functorial for morphisms of mixed Hodge structures and compatible with tensor products and duals, every rational Hodge vector defines a morphism $\QQ(0) \to T$ into a tensor object $T \in \langle V_B \rangle^{\otimes}$ and therefore lies in $I^{0,0}(T)$, where $\mu_V(t)$ acts trivially; hence $\mu_V$ factors through $G_{\CC} = \MT(V)_{\CC}$ and lifts $\mu_V^{\red} : \GG_m \to G^{\red}_{\CC}$ (see \cite[proof of Lemma~6.1, p.~17]{OAI-ZP}). By Proposition~\ref{prop:exhaust}(2), every Deligne summand $I^{p,q}(V)$ has $p \ge 0$, so $\mu_V(t)$ acts on $V_B \otimes_{\QQ} \CC$ by a diagonalizable endomorphism whose eigenvalues are powers $t^p$ with nonnegative integers $p \ge 0$. Because the representation $G \hookrightarrow \GL(V_B)$ is defined over $\QQ$, applying $\sigma \in \Aut(\CC/\QQ)$ to a diagonalizing basis of $\mu_V$ shows that every conjugate $\sigma(\mu_V) : \GG_m \to \GL(V_B \otimes_{\QQ} \CC)$ has the exact same nonnegative integer weights $p \ge 0$. Fix a split maximal torus $T_k \subset H \subset G_k$ defined over $k$. Since all maximal tori in $G_{\CC}$ are conjugate over $\CC$ and $X_*(T_k) = X_*(T_{\CC})$, for each $\sigma \in \Aut(\CC/\QQ)$ there exists $h_\sigma \in G(\CC)$ such that $\psi_\sigma := h_\sigma \sigma(\mu_V) h_\sigma^{-1} : \GG_m \to T_k \subset G_k$ is defined over $k$. Because conjugation in $\GL(V_B \otimes_{\QQ} \CC)$ preserves eigenvalues, each $\psi_\sigma(t)$ acts on $V_B \otimes_{\QQ} k$ with nonnegative integer weights $p \ge 0$; hence its matrix entries are polynomials in $t \in \AAsp^1_k$ (regular across $t = 0$), and there are only finitely many distinct cocharacters $\psi_\sigma$ in $X_*(T_k)$ (as their weights are bounded).
+
+Let $\cM$ be the collection consisting of all additive one-parameter subgroups $\phi_\alpha : \AAsp^1_k \to G_k$ (with $\phi_\alpha(0) = 1$) together with all $G(k)$-conjugates $g \psi_\sigma g^{-1} : \GG_m \to G_k$ ($g \in G(k)$, $\sigma \in \Aut(\CC/\QQ)$, with $g \psi_\sigma(1) g^{-1} = 1$). Every map $\gamma \in \cM$ extends to a regular morphism $\gamma : \AAsp^1_k \to \End_k(V_B \otimes_{\QQ} k)$ whose restriction to $\AAsp^1_k$ (for $\phi_\alpha$) or $\GG_m$ (for $g \psi_\sigma g^{-1}$) lands in $G_k$ and contains $1 \in G(k)$ in its image. Moreover, the subgroup of $G(\CC)$ generated by the images of all $\gamma \in \cM$ is Zariski-dense in $G_k$: it contains $R_u(G_k)$ and $H^{\der}$, and its image in the abelianization torus $G^{\ab}_k$ contains all $\sigma(\mu_V^{\ab})$ (since conjugation acts trivially on the abelian quotient $G^{\ab}$), which generate $G^{\ab}_k$ by the proof of Lemma~\ref{lem:hodge-jump}(1).
+
+By the Chevalley--Borel theorem on subgroups generated by irreducible varieties containing the identity \cite[Proposition~2.2]{Bor91}, there exist finitely many maps $\gamma_1, \dots, \gamma_N \in \cM$ such that the product morphism
+\[
+  F : \AAsp^N_k \longrightarrow \End_k(V_B \otimes_{\QQ} k), \qquad (x_1, \dots, x_N) \longmapsto \gamma_1(x_1) \cdots \gamma_N(x_N)\,p_0,
+\]
+maps the nonempty open subset $U_0 = \prod_{i=1}^N \gamma_i^{-1}(G_k) \subseteq \AAsp^N_k$ dominantly into $\cT_V = G_k p_0$. Because each $\gamma_i(x_i)$ has polynomial matrix entries on all of $\AAsp^1_k$, the pullback $F^*$ maps every polynomial in the matrix entries of $B_V$ into the polynomial ring $k[x_1, \dots, x_N]$. Since $F(U_0)$ is Zariski-dense in $\cT_V$ and $B_V$ is Zariski-generic in $\cT_V$, the pullback $\iota_V = F^* : k[B_V] \to k[x_1, \dots, x_N]$ is injective, and sends $k$ onto the constant polynomials $k \subset k[x_1, \dots, x_N]$.
+
+For~(2), write $G_k = R_u(G_k) \rtimes H$ with $H$ connected reductive and choose a Bruhat big cell $\Omega_H = U^- \times_k T_k \times_k U^+ \hookrightarrow H$ as in the proof of Lemma~\ref{lem:conn-rat}. Then $\Omega := R_u(G_k) \times_k \Omega_H \subseteq G_k$ is a nonempty Zariski-open subset isomorphic to $\GG_m^r \times_k \AAsp^s_k$, where $r = \dim T_k$ and $s = \dim R_u(G_k) + \dim U^- + \dim U^+$. Since $G_k$ is integral, restriction of regular functions $\lambda_V : k[G_k] \hookrightarrow k[\Omega] \cong k[x_1^{\pm 1}, \dots, x_r^{\pm 1}, y_1, \dots, y_s]$ is injective. Because $V$ is Tate-augmented, Remark~\ref{rem:torsor-sys} gives $k[B_V, \pi^{-1}] \subseteq k[\cT_V] \cong k[G_k]$, and since $k$ is algebraically closed, any element $a \in k[B_V, \pi^{-1}] \setminus k$ is nonconstant on $G_k$ and hence on the dense open subset $\Omega$.
+\end{proof}
+
+\begin{corollary}[Units of the ordinary period ring; cf.\ {\cite[Proposition~7.1]{ZY26}}]\label{cor:ord-units}
+The unit group of the effective period ring $\cP$ is $\cP^\times = k^\times$.
+\end{corollary}
+
+\begin{proof}
+Clearly $k^\times \subseteq \cP^\times$. Conversely, if $u, v \in \cP$ satisfy $uv = 1$, choose by Proposition~\ref{prop:exhaust}(1) a Tate-augmented effective geometric system $V$ with $u, v \in k[B_V]$, and embed $k[B_V] \hookrightarrow k[x_1, \dots, x_N]$ via Theorem~\ref{thm:poly-embed}(1). Since the only units of $k[x_1, \dots, x_N]$ are $k^\times$, we obtain $\iota_V(u) \in k^\times$ and hence $u \in k^\times$.
+\end{proof}
+
+\subsection{Classification of \texorpdfstring{$\cP[1/\pi]^\times$}{P[1/pi]\^{}x} and Complete CM-Factorization of Divisors of \texorpdfstring{$\pi^r$}{pi\^{}r}}\label{subsec:cm-units}
+
+Unlike $\cP$, the localized ring $\cP[1/\pi]$ possesses a rich, infinitely generated group of units, and $\pi$ admits infinitely many distinct factorizations into irreducible elements of $\cP$. We give an exact classification of both in terms of weight-$1$ periods of CM abelian varieties.
+
+Recall that if $E/\QQ$ is a finite Galois CM field with complex conjugation $c \in Z(\Gal(E/\QQ))$ and $\Psi \subset \Gamma := \Gal(E/\QQ)$ is a CM type (meaning $\Psi \sqcup c\Psi = \Gamma$), then by Shimura--Taniyama theory \cite[Chapter~II]{Shi98} there exists a CM abelian variety $A_\Psi$ defined over $k = \overline{\QQ}$ of dimension $g = [E:\QQ]/2$ with endomorphism algebra containing $E$ such that $H^1_B(A_\Psi, \QQ) \cong E$ as a $1$-dimensional $E$-vector space with Hodge decomposition
+\[
+  H^{1,0}(A_\Psi) = \bigoplus_{\tau \in \Psi} V_{\tau,\CC}, \qquad H^{0,1}(A_\Psi) = \bigoplus_{\tau \notin \Psi} V_{\tau,\CC},
+\]
+where $V_\tau \subset H^1_B(A_\Psi, \QQ) \otimes_{\QQ} k$ is the $1$-dimensional $k$-line on which $E$ acts via $\tau : E \hookrightarrow k \subset \CC$. Likewise $H^1_{\dR}(A_\Psi / k) = \bigoplus_{\tau \in \Gamma} W_\tau$ decomposes into $1$-dimensional $E$-eigenlines over $k$. Choosing nonzero basis vectors $\omega_{\id} \in W_{\id}$ and $\gamma_{\id} \in V_{\id}$ for the identity embedding $\id : E \hookrightarrow k \subset \CC$, the $E$-equivariant inverse comparison map satisfies
+\[
+  c_{H^1(A_\Psi)}^{-1}(\omega_{\id}) = p(E, \Psi)\,\gamma_{\id}
+\]
+for a nonzero complex number $p(E, \Psi) \in \cP \setminus \{0\}$, well defined up to $k^\times$. We call $p(E, \Psi)$ a \emph{weight-$1$ CM abelian period} associated to $(E, \Psi)$ (note that $p(E, \Psi)$ is a holomorphic period if $\id \in \Psi$ and an antiholomorphic period of the second kind if $\id \notin \Psi$; in both cases $p(E, \Psi) \in \cP$ since $H^1(A_\Psi)$ is an effective geometric system).
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth, font=\small]
+  \colorlet{greenBold}{green!48!black}
+  \colorlet{greenMid}{green!34!black}
+  \colorlet{greenPale}{green!15}
+  \colorlet{blueBold}{blue!65!black}
+  \colorlet{bluePale}{blue!14}
+  \colorlet{frameGray}{black!40}
+
+  \draw[rounded corners=3.5pt, draw=frameGray, line width=0.55pt]
+    (0.00, 0.00) rectangle (15.60, 9.65);
+
+  \node[anchor=west, font=\scriptsize\bfseries] at (0.35, 9.25)
+    {(a) Nonnegative Hodge weights $w_a(\sigma) = \langle \chi_a, \sigma(\mu_T)\rangle \ge 0$ (example: $r = 2$, $s(a) = 3$, $g = 4$ pairs)};
+
+  \begin{scope}[shift={(1.25, 5.45)}]
+    \draw[->, black!75, line width=0.65pt] (0, 0) -- (12.4, 0);
+    \draw[->, black!75, line width=0.65pt] (0, 0) -- (0, 3.15) node[above, font=\scriptsize] {weight};
+    \foreach \hh in {0,1,2,3} {
+      \pgfmathsetmacro{\yy}{0.9*\hh}
+      \draw[black!65, line width=0.45pt] (-0.08, \yy) -- (0.08, \yy);
+      \node[left, font=\tiny] at (-0.10, \yy) {$\hh$};
+    }
+    \draw[greenBold, dashed, line width=0.8pt] (0, 2.70) -- (11.8, 2.70);
+    \node[anchor=west, font=\tiny\bfseries, text=greenBold] at (11.90, 2.70) {$s(a) = 3$};
+
+    \foreach \xx/\wa/\wca/\plbl in {
+      1.1/2/1/{Pair $1$: $(\sigma_1, c\sigma_1)$},
+      4.1/1/2/{Pair $2$: $(\sigma_2, c\sigma_2)$},
+      7.1/2/1/{Pair $3$: $(\sigma_3, c\sigma_3)$},
+      10.1/1/2/{Pair $4$: $(\sigma_4, c\sigma_4)$}} {
+      \pgfmathsetmacro{\ya}{0.9*\wa}
+      \pgfmathsetmacro{\yca}{0.9*\wca}
+      \fill[greenBold] (\xx-0.52, 0) rectangle (\xx+0.12, \ya);
+      \draw[black!80, line width=0.5pt] (\xx-0.52, 0) rectangle (\xx+0.12, \ya);
+      \node[above, font=\tiny\bfseries, text=greenBold] at (\xx-0.20, \ya) {$\wa$};
+      \fill[green!30] (\xx+0.20, 0) rectangle (\xx+0.84, \yca);
+      \draw[black!80, line width=0.5pt] (\xx+0.20, 0) rectangle (\xx+0.84, \yca);
+      \node[above, font=\tiny\bfseries, text=greenMid] at (\xx+0.52, \yca) {$\wca$};
+      \node[below, font=\tiny] at (\xx+0.16, -0.08) {\plbl};
+    }
+
+    \fill[greenBold, draw=black!80, line width=0.45pt] (1.05, 3.04) rectangle (1.35, 3.24);
+    \node[anchor=west, font=\tiny] at (1.40, 3.14) {$w_a(\sigma_m)$};
+    \fill[green!30, draw=black!80, line width=0.45pt] (2.95, 3.04) rectangle (3.25, 3.24);
+    \node[anchor=west, font=\tiny] at (3.30, 3.14) {$w_a(c\sigma_m)$};
+    \node[anchor=west, font=\tiny, text=black!80] at (5.15, 3.14)
+      {$0 \le w_a \le r=2$, \ $w_a(\sigma_m)+w_a(c\sigma_m)=3$, \ $w_b=r-w_a$};
+  \end{scope}
+
+  \draw[frameGray, dashed, line width=0.45pt] (0.35, 4.78) -- (15.25, 4.78);
+
+  \node[anchor=west, font=\scriptsize\bfseries] at (0.35, 4.42)
+    {(b) Horizontal zero-one CM-type slicing $w_a(\sigma) = \sum_{j=1}^{3} \one_{\Phi_j}(\sigma)$ and reflex inversion $\Psi_j = \Phi_j^{-1}$};
+
+  \begin{scope}[shift={(1.75, 0.55)}]
+    \foreach \xx/\lbl in {
+      0.55/{$\sigma_1$}, 1.55/{$c\sigma_1$},
+      3.05/{$\sigma_2$}, 4.05/{$c\sigma_2$},
+      5.55/{$\sigma_3$}, 6.55/{$c\sigma_3$},
+      8.05/{$\sigma_4$}, 9.05/{$c\sigma_4$}} {
+      \node[font=\tiny\bfseries] at (\xx, 3.45) {\lbl};
+    }
+
+    \node[anchor=east, font=\scriptsize\bfseries, text=greenBold] at (-0.10, 2.82) {$\one_{\Phi_1}$:};
+    \foreach \xx/\val in {0.55/1, 1.55/0, 3.05/1, 4.05/0, 5.55/1, 6.55/0, 8.05/1, 9.05/0} {
+      \ifnum\val=1
+        \fill[greenBold] (\xx-0.42, 2.54) rectangle (\xx+0.42, 3.10);
+        \node[font=\scriptsize\bfseries, text=white] at (\xx, 2.82) {$1$};
+      \else
+        \fill[black!8] (\xx-0.42, 2.54) rectangle (\xx+0.42, 3.10);
+        \node[font=\scriptsize, text=black!55] at (\xx, 2.82) {$0$};
+      \fi
+      \draw[black!70, line width=0.45pt] (\xx-0.42, 2.54) rectangle (\xx+0.42, 3.10);
+    }
+    \node[anchor=west, font=\scriptsize, text=blueBold] at (9.78, 2.82) {$\xrightarrow{\;\Psi_1 = \Phi_1^{-1}\;} p(E, \Psi_1)$};
+
+    \node[anchor=east, font=\scriptsize\bfseries, text=greenBold] at (-0.10, 1.98) {$\one_{\Phi_2}$:};
+    \foreach \xx/\val in {0.55/1, 1.55/0, 3.05/0, 4.05/1, 5.55/1, 6.55/0, 8.05/0, 9.05/1} {
+      \ifnum\val=1
+        \fill[greenBold] (\xx-0.42, 1.70) rectangle (\xx+0.42, 2.26);
+        \node[font=\scriptsize\bfseries, text=white] at (\xx, 1.98) {$1$};
+      \else
+        \fill[black!8] (\xx-0.42, 1.70) rectangle (\xx+0.42, 2.26);
+        \node[font=\scriptsize, text=black!55] at (\xx, 1.98) {$0$};
+      \fi
+      \draw[black!70, line width=0.45pt] (\xx-0.42, 1.70) rectangle (\xx+0.42, 2.26);
+    }
+    \node[anchor=west, font=\scriptsize, text=blueBold] at (9.78, 1.98) {$\xrightarrow{\;\Psi_2 = \Phi_2^{-1}\;} p(E, \Psi_2)$};
+
+    \node[anchor=east, font=\scriptsize\bfseries, text=greenBold] at (-0.10, 1.14) {$\one_{\Phi_3}$:};
+    \foreach \xx/\val in {0.55/0, 1.55/1, 3.05/0, 4.05/1, 5.55/0, 6.55/1, 8.05/0, 9.05/1} {
+      \ifnum\val=1
+        \fill[greenBold] (\xx-0.42, 0.86) rectangle (\xx+0.42, 1.42);
+        \node[font=\scriptsize\bfseries, text=white] at (\xx, 1.14) {$1$};
+      \else
+        \fill[black!8] (\xx-0.42, 0.86) rectangle (\xx+0.42, 1.42);
+        \node[font=\scriptsize, text=black!55] at (\xx, 1.14) {$0$};
+      \fi
+      \draw[black!70, line width=0.45pt] (\xx-0.42, 0.86) rectangle (\xx+0.42, 1.42);
+    }
+    \node[anchor=west, font=\scriptsize, text=blueBold] at (9.78, 1.14) {$\xrightarrow{\;\Psi_3 = \Phi_3^{-1}\;} p(E, \Psi_3)$};
+
+    \draw[black!75, line width=0.65pt] (0.05, 0.68) -- (9.55, 0.68);
+    \node[anchor=east, font=\scriptsize\bfseries] at (-0.10, 0.36) {$\sum = w_a$:};
+    \foreach \xx/\val in {0.55/2, 1.55/1, 3.05/1, 4.05/2, 5.55/2, 6.55/1, 8.05/1, 9.05/2} {
+      \node[font=\scriptsize\bfseries, text=greenBold] at (\xx, 0.36) {$\val$};
+    }
+    \node[anchor=west, font=\scriptsize\bfseries, text=greenBold] at (9.78, 0.36)
+      {$\implies a = \lambda \prod_{j=1}^3 p(E, \Psi_j)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Zero-one CM-type decomposition proving Theorem~\ref{thm:cm-units}(1) on a Galois CM field $E/\QQ$ with $g = 4$ conjugate pairs $\{\sigma_m, c\sigma_m\}$ (shown for $r = 2$, $s(a) = 3$). \emph{Panel~(a):} Regularity of $f_a \in k[B_V]$ across $t = 0$ forces $w_a(\sigma) \ge 0$, while polarization on the abelianization torus $T = G^{\ab}$ forces the constant conjugate sum $w_a(\sigma_m) + w_a(c\sigma_m) = s(a)$. \emph{Panel~(b):} Placing $\sigma_m \in \Phi_j$ for $j \le w_a(\sigma_m)$ and $c\sigma_m \in \Phi_j$ otherwise slices $w_a$ horizontally into $s = 3$ exact zero-one CM types $\Phi_j \sqcup c\Phi_j = \Gamma$; reflex inversion $\Psi_j = \Phi_j^{-1}$ matches every conjugate Hodge pairing $\langle \chi_j, \sigma(\mu_{T_j})\rangle = \one_{\Phi_j}(\sigma)$, forcing $a = \lambda \prod_{j=1}^s p(E, \Psi_j)$ up to $k^\times$.}
+\label{fig:cm-slicing}
+\end{figure}
+
+\begin{theorem}[Units of {$\cP[1/\pi]$}, complete CM-factorization of divisors of $\pi^r$, and non-UFD atomicity]\label{thm:cm-units}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Divisors of $\pi^r$ in $\cP$.} Let $r \ge 0$ be an integer and let $a \in \cP$ be any divisor of $\pi^r$ in $\cP$ \textup{(}meaning $ab = \pi^r$ for some $b \in \cP$\textup{)}. Then there exist a finite Galois CM field $E/\QQ$, a unique nonnegative integer $s = s(a) \in \{0, 1, \dots, 2r\}$ \textup{(}the CM weight of $a$\textup{)}, CM types $\Psi_1, \dots, \Psi_s$ of $E$, and $\lambda \in k^\times$ such that
+\[
+  a = \lambda \prod_{j=1}^{s} p(E, \Psi_j).
+\]
+\item \emph{Atomicity of weight-$1$ CM periods.} Every weight-$1$ CM abelian period $p(E, \Psi) \in \cP$ divides $\pi$ in $\cP$ \textup{(}specifically $p(E, \Psi)\,p(E, c\Psi) \in k^\times \pi$\textup{)} and is an irreducible element \textup{(}atom\textup{)} of $\cP$. Every divisor $a \mid \pi^r$ in $\cP$ has a well-defined factorization length $s(a) \in \{0, \dots, 2r\}$ into atoms in $\cP$, and every nontrivial factorization of $\pi$ in $\cP$ has length exactly $2$, of the form $\pi = \lambda\,p(E, \Psi)\,p(E, c\Psi)$.
+\item \emph{Infinitely many factorizations of $\pi$.} For every squarefree positive integer $D \ge 1$, letting $E_D$ be a CM elliptic curve over $k$ with CM by $\QQ(\sqrt{-D})$ and weight-$1$ eigenperiods $\omega_{E_D}, \omega'_{E_D} \in \cP$, the identities $\pi = \lambda_D\,\omega_{E_D}\omega'_{E_D}$ \textup{(}$\lambda_D \in k^\times$\textup{)} yield infinitely many pairwise non-associate factorizations of $\pi$ into two irreducible atoms in $\cP$. In particular, $\cP$ is neither a unique factorization domain nor a finite-factorization domain.
+\item \emph{Complete classification of $\cP[1/\pi]^\times$.} Every unit $u \in \cP[1/\pi]^\times$ is, up to a factor in $k^\times$, a finite signed product \textup{(}quotient of two products\textup{)} of weight-$1$ CM abelian periods:
+\[
+  u = \lambda \prod_{j=1}^{s_+} p(E, \Psi_j^+) \cdot \prod_{\ell=1}^{s_-} p(E, \Psi_\ell^-)^{-1} \qquad (\lambda \in k^\times).
+\]
+Conversely, every weight-$1$ CM abelian period $p(E, \Psi)$ is a unit of $\cP[1/\pi]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first establish the character description of all units of $\cP[1/\pi]$ and all divisors of $\pi^r$ in $\cP$. Let $a, b \in \cP$ satisfy $ab = \pi^r$ for some integer $r \ge 0$. By Proposition~\ref{prop:exhaust}(1), choose a Tate-augmented effective geometric system $V$ such that $a, b \in k[B_V]$. By Remark~\ref{rem:torsor-sys}, $k[B_V] \subseteq k[B_V, \pi^{-1}] \subseteq k[\cT_V] \cong k[G_k]$, where $G = \MT(V)$ is connected and we identify $\cT_V \cong G_k$ via a base point $p_0 \in \cT_V(k)$ with $B_V \in \cT_V(\CC)$ Zariski-generic over $k$. Since $ab = \pi^r$ and $\pi$ is invertible in $k[\cT_V]$, the regular functions $f_a, f_b \in k[G_k]$ corresponding to $a, b$ are invertible: $f_a, f_b \in k[G_k]^\times$.
+
+By Rosenlicht's unit theorem \cite[Theorem~3]{Ros61} applied to the connected linear algebraic group $G_k$ over $k$, every invertible regular function on $G_k$ is a scalar multiple of an algebraic character:
+\[
+  f_a = \lambda_a \chi_a, \qquad f_b = \lambda_b \chi_b, \qquad f_\pi = \lambda_\pi \chi_\pi
+\]
+for unique $\lambda_a, \lambda_b, \lambda_\pi \in k^\times$ and algebraic characters $\chi_a, \chi_b, \chi_\pi \in X^*(G_k)$ satisfying $\chi_a \chi_b = \chi_\pi^r$. Because $R_u(G)$ and $G^{\der} = [G^{\red}, G^{\red}]$ admit no nontrivial characters, $\chi_a, \chi_b, \chi_\pi$ factor uniquely through the maximal torus quotient $T := G^{\ab} = G^{\red} / G^{\der}$, which is a $\QQ$-torus carrying the projected Hodge cocharacter $\mu_T : \GG_m \to T_{\CC}$ and the $\QQ$-rational weight cocharacter $w_T = \mu_T \cdot \overline{\mu}_T : \GG_m \to T$.
+
+We claim that $T$ splits over a finite Galois CM field $E/\QQ$. Let $E_0/\QQ$ be the minimal splitting field of the $\QQ$-torus $T$ inside $k$ (so $E_0/\QQ$ is finite Galois and $\Gal(E_0/\QQ)$ acts faithfully on $X^*(T)$). Because $T = G^{\ab}$ is a quotient of $G^{\red} = \MT(\Gr^W V)$ and $\Gr^W V$ is a direct sum of polarizable pure rational Hodge structures, every rational representation of $T$ belongs to the graded-polarizable Tannakian subcategory generated by $\Gr^W V$ and therefore decomposes as a direct sum of polarizable pure rational Hodge structures. Fix any character $\chi \in X^*(T)$ and let $U$ be the irreducible rational representation of $T$ whose complex weights form the $\Gal(\overline{\QQ}/\QQ)$-orbit of $\chi$. Because $w_T$ is $\QQ$-rational, every weight in this orbit has the same pairing $d := \langle \chi, w_T \rangle$ with $w_T$, so $U$ is a polarizable pure rational Hodge structure of weight $d$ containing a nonzero $\chi$-eigenvector $v \in U_{\CC}$ of pure Hodge type $(p, q)$ ($p + q = d$). Let $\psi : U \times U \to \QQ(-d)$ be a polarization of $U$, which is a $T$-equivariant rational bilinear form into $\QQ(-d)$ (where $T$ acts on $\QQ(-d)$ via the $\QQ$-rational character $\chi_\pi^d$, since $V$ is Tate-augmented). By definiteness of the polarization pairing on $U^{p,q}$, we have $\psi(v, \bar{v}) \neq 0$. Because $v$ has $T$-eigencharacter $\chi$ and $\bar{v}$ has $T$-eigencharacter $c(\chi)$, $T$-equivariance of $\psi$ forces the exact character identity
+\[
+  \chi \cdot c(\chi) = \chi_\pi^d \qquad \text{in } X^*(T), \qquad d = \langle \chi, w_T \rangle.
+\]
+For every $\tau \in \Gal(\overline{\QQ}/\QQ)$, the character $\tau(\chi)$ has the same weight $\langle \tau(\chi), w_T \rangle = \langle \chi, w_T \rangle = d$ because $w_T$ is $\QQ$-rational, and $\chi_\pi$ is $\tau$-invariant. Applying $\tau$ to the identity for $\chi$ and comparing with the same identity for $\tau(\chi)$ gives
+\[
+  \tau(\chi) \cdot (\tau c)(\chi) = \chi_\pi^d = \tau(\chi) \cdot (c \tau)(\chi),
+\]
+hence $(\tau c)(\chi) = (c \tau)(\chi)$ for every $\chi \in X^*(T)$ and every $\tau \in \Gal(\overline{\QQ}/\QQ)$. Therefore complex conjugation $c$ lies in the center of $\Gal(E_0/\QQ)$, so $E_0$ is either totally real or a Galois CM field. Setting $E := E_0(i)$ gives a finite Galois CM field $E/\QQ$ splitting $T$, with Galois group $\Gamma = \Gal(E/\QQ)$ and central complex conjugation $c \in Z(\Gamma)$.
+
+Moreover, from $\chi \cdot c(\chi) = \chi_\pi^{\langle \chi, w_T \rangle}$ for every $\chi \in X^*(T)$, we deduce immediately that for every $\sigma \in \Gamma$ and every $\chi \in X^*(T)$:
+\begin{align*}
+  \langle \chi, \sigma(\mu_T) \cdot (c\sigma)(\mu_T) \rangle
+  &= \langle \chi, \sigma(\mu_T) \rangle + \langle c(\chi), \sigma(\mu_T) \rangle
+   = \langle \chi \cdot c(\chi), \sigma(\mu_T) \rangle \\
+  &= \langle \chi_\pi^{\langle \chi, w_T \rangle}, \sigma(\mu_T) \rangle
+   = \langle \chi, w_T \rangle
+\end{align*}
+(using $\langle \chi_\pi, \sigma(\mu_T) \rangle = 1$, since $\QQ(-1)$ has Hodge type $(1, 1)$). Hence $\sigma(\mu_T) \cdot (c\sigma)(\mu_T) = w_T$ for every $\sigma \in \Gamma$.
+
+Now define the integer-valued weight function $w_a : \Gamma \to \ZZ$ by
+\[
+  w_a(\sigma) := \langle \chi_a, \sigma(\mu_T) \rangle \qquad (\sigma \in \Gamma),
+\]
+where $\sigma(\mu_T)$ depends only on $\sigma|_E$ because $T$ splits over $E$. We check three properties of $w_a$:
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Nonnegativity:} By the proof of Theorem~\ref{thm:poly-embed}(1), for every $\sigma \in \Aut(\CC/\QQ)$ the conjugate cocharacter $\sigma(\mu_V) : \GG_m \to G_{\CC}$ acts on $V_B \otimes_{\QQ} \CC$ with nonnegative integer weights $p \ge 0$, so the matrix entries of $\sigma(\mu_V)(t) p_0$ are polynomials in $t$. Here we use crucially that $a \in \cP$ (rather than merely $\cP[1/\pi]$): because $f_a \in k[B_V]$ is a polynomial in those matrix entries without any $\det(B_V)^{-1}$ denominator, the composition $t \mapsto f_a(\sigma(\mu_V)(t)) = \lambda_a t^{\langle \chi_a, \sigma(\mu_T) \rangle}$ is a polynomial in $t$ and therefore regular at $t = 0$. Therefore $w_a(\sigma) \ge 0$ for every $\sigma \in \Gamma$. The same argument gives $w_b(\sigma) \ge 0$ for every $\sigma \in \Gamma$.
+\item \emph{Constant conjugate sum:} For every $\sigma \in \Gamma$,
+\[
+  w_a(\sigma) + w_a(c\sigma) = \langle \chi_a, \sigma(\mu_T) \cdot (c\sigma)(\mu_T) \rangle = \langle \chi_a, w_T \rangle =: s(a) \in \ZZ_{\ge 0},
+\]
+which is a nonnegative integer independent of $\sigma$.
+\item \emph{Relation with $\pi^r$:} On $\QQ(-1) = H^1(\GG_m)$, the Hodge type is $(1, 1)$, so $\langle \chi_\pi, \sigma(\mu_T) \rangle = 1$ for every $\sigma \in \Gamma$ and $\langle \chi_\pi, w_T \rangle = 2$. From $\chi_a \chi_b = \chi_\pi^r$ we obtain $w_a(\sigma) + w_b(\sigma) = r$ and $s(a) + s(b) = 2r$; in particular $0 \le s(a) \le 2r$.
+\end{itemize}
+
+Decompose $w_a$ into $s := s(a)$ CM types of $E$ as follows (Figure~\ref{fig:cm-slicing}). Partition $\Gamma$ into its $g = |\Gamma|/2$ conjugate pairs $\{\sigma_m, c\sigma_m\}$. For each pair, $w_a(\sigma_m)$ and $w_a(c\sigma_m)$ are nonnegative integers with sum $s$. For each index $j \in \{1, \dots, s\}$, define $\Phi_j \subset \Gamma$ by placing $\sigma_m \in \Phi_j$ if $j \le w_a(\sigma_m)$ and $c\sigma_m \in \Phi_j$ if $j > w_a(\sigma_m)$. Then every $\Phi_j$ satisfies $\Phi_j \sqcup c\Phi_j = \Gamma$, and by construction
+\[
+  w_a(\sigma) = \sum_{j=1}^{s} \one_{\Phi_j}(\sigma) \qquad \text{for every } \sigma \in \Gamma.
+\]
+
+For each $j = 1, \dots, s$, set $\Psi_j := \Phi_j^{-1} = \{\tau^{-1} : \tau \in \Phi_j\}$. Since $c \in Z(\Gamma)$ has order $2$, each $\Psi_j$ is again a CM type of $E$. Let $A_{\Psi_j}$ be a CM abelian variety over $k$ of CM type $(E, \Psi_j)$ with weight-$1$ period $p(E, \Psi_j) \in \cP$. Let $T_j = \MT(H^1(A_{\Psi_j})) \subseteq \Res_{E/\QQ} \GG_m$. On the $1$-dimensional $E$-eigenline $V_\tau \subset H^1_B(A_{\Psi_j}, \QQ) \otimes_{\QQ} k$, the torus $T_j$ acts via the character $\tau \in \Gamma$, and the Hodge cocharacter $\mu_{T_j}$ satisfies $\langle \tau, \mu_{T_j} \rangle = \one_{\Psi_j}(\tau)$ for all $\tau \in \Gamma$. The period $p(E, \Psi_j)$ corresponds to the eigencharacter $\chi_j = \id \in X^*(T_j)$, whose pairing with any Galois conjugate $\sigma(\mu_{T_j})$ ($\sigma \in \Gamma$) is
+\[
+  \langle \chi_j, \sigma(\mu_{T_j}) \rangle = \langle \sigma^{-1}(\id), \mu_{T_j} \rangle = \langle \sigma^{-1}, \mu_{T_j} \rangle = \one_{\Psi_j}(\sigma^{-1}) = \one_{\Phi_j}(\sigma).
+\]
+
+Now form the joint Tate-augmented effective geometric system $W := V \oplus \bigoplus_{j=1}^{s} H^1(A_{\Psi_j})$ with connected Mumford--Tate group $J = \MT(W)$ and abelianization torus $J^{\ab}$. Pulling back $\chi_a$ from $G^{\ab}$ and $\chi_1, \dots, \chi_s$ from $T_1, \dots, T_s$ to $J^{\ab}$, both $a$ and the product $P := \prod_{j=1}^{s} p(E, \Psi_j)$ are represented on $J_k$ (via Theorem~\ref{thm:torsor-gen}) as $k^\times$-multiples of the algebraic characters $\chi_a$ and $\chi_P := \prod_{j=1}^{s} \chi_j$ in $X^*(J^{\ab})$. Because the projections from $J$ to $G$ and to each $T_j$ carry $\sigma(\mu_J)$ to $\sigma(\mu_T)$ and $\sigma(\mu_{T_j})$, we have for every $\sigma \in \Aut(\CC/\QQ)$:
+\[
+  \langle \chi_a, \sigma(\mu_{J^{\ab}}) \rangle = w_a(\sigma|_E) = \sum_{j=1}^{s} \one_{\Phi_j}(\sigma|_E) = \sum_{j=1}^{s} \langle \chi_j, \sigma(\mu_{T_j}) \rangle = \langle \chi_P, \sigma(\mu_{J^{\ab}}) \rangle.
+\]
+Since the images of the conjugates $\sigma(\mu_{J^{\ab}})$ generate the Mumford--Tate torus $J^{\ab}$, it follows that $\chi_a = \chi_P$ in $X^*(J^{\ab})$. Evaluating at the generic comparison point $B_W$ gives $a = \lambda \prod_{j=1}^{s} p(E, \Psi_j)$ for some $\lambda \in k^\times$. Notice also that $s(a) = \langle \chi_a, w_{J^{\ab}} \rangle$ is invariant under enlarging $V$ (since the weight cocharacter is functorial for Mumford--Tate projections), so $s(a)$ depends only on $a \in \cP$. This proves~(1).
+
+For~(2), let $p(E, \Psi)$ be any weight-$1$ CM abelian period with $\Phi = \Psi^{-1}$. For the complementary CM type $c\Psi = (c\Phi)^{-1}$, the sum of weight functions is $\one_\Phi(\sigma) + \one_{c\Phi}(\sigma) = 1 = \langle \chi_\pi, \sigma(\mu) \rangle$ for all $\sigma \in \Gamma$. By the same character-matching argument on $H^1(A_\Psi) \oplus H^1(A_{c\Psi}) \oplus \QQ(-1)$, we obtain $p(E, \Psi)\,p(E, c\Psi) = \lambda \pi$ for some $\lambda \in k^\times$; in particular $p(E, \Psi)$ divides $\pi$ in $\cP$ and has CM weight $s(p(E, \Psi)) = 1$. Now suppose $p(E, \Psi) = xy$ with $x, y \in \cP$. Then $x$ and $y$ both divide $\pi$ in $\cP$, so by~(1) their CM weights $s(x), s(y) \in \ZZ_{\ge 0}$ satisfy $s(x) + s(y) = s(p(E, \Psi)) = 1$. Hence one of $s(x), s(y)$ equals $0$, say $s(x) = 0$. Since $w_x(\sigma) \ge 0$ and $w_x(\sigma) + w_x(c\sigma) = s(x) = 0$, we have $w_x(\sigma) = 0$ for all $\sigma$, which forces $\chi_x = 1$ on $G^{\ab}$ and therefore $x \in k^\times = \cP^\times$. Thus every weight-$1$ CM abelian period $p(E, \Psi)$ is an irreducible atom of $\cP$. Because $s(xy) = s(x) + s(y)$ for all divisors $x, y$ of powers of $\pi$ and $s(u) = 0 \iff u \in \cP^\times$ (by the same argument), every atom dividing $\pi^r$ has $s = 1$, every divisor $a \mid \pi^r$ has exact factorization length $s(a)$ into atoms, and every nontrivial factorization of $\pi$ (which has $s(\pi) = 2$) has length exactly $2$, of the form $\pi = \lambda\,p(E, \Psi)\,p(E, c\Psi)$.
+
+For~(3), for each squarefree positive integer $D \ge 1$, choose a CM elliptic curve $E_D$ over $k$ with complex multiplication by $K_D = \QQ(\sqrt{-D})$ (which exists by classical complex multiplication theory, since the $j$-invariant of any elliptic curve with CM by $\cO_{K_D}$ is an algebraic integer). Let $\omega_{E_D} = p(K_D, \{\id\})$ and $\omega'_{E_D} = p(K_D, \{c\})$ be its two weight-$1$ eigenperiods in $\cP$. By~(2), both are irreducible atoms in $\cP$ and satisfy $\pi = \lambda_D\,\omega_{E_D}\omega'_{E_D}$ for some $\lambda_D \in k^\times$. If $D_1 \neq D_2$ are distinct squarefree positive integers, then $K_{D_1}$ and $K_{D_2}$ are linearly disjoint imaginary quadratic fields inside the biquadratic Galois CM field $E = K_{D_1} K_{D_2}$. Pick $\tau \in \Gal(E/\QQ)$ acting as the identity on $K_{D_1}$ and as complex conjugation $c$ on $K_{D_2}$. Then the weight function of $\omega_{E_{D_1}}$ on $\Gal(E/\QQ)$ satisfies $w_1(\tau) = 1 = w_1(\id)$, whereas the weight functions of $\omega_{E_{D_2}}$ and $\omega'_{E_{D_2}}$ satisfy $w_2(\tau) = 1 - w_2(\id)$. Hence $\chi_{\omega_{E_{D_1}}}$ equals neither $\chi_{\omega_{E_{D_2}}}$ nor $\chi_{\omega'_{E_{D_2}}}$ on the joint Mumford--Tate torus of $H^1(E_{D_1}) \oplus H^1(E_{D_2})$. By Corollary~\ref{cor:ord-units} ($\cP^\times = k^\times$) and Theorem~\ref{thm:torsor-gen}, $\omega_{E_{D_1}}$ is associate in $\cP$ to neither $\omega_{E_{D_2}}$ nor $\omega'_{E_{D_2}}$. Thus $\pi$ admits infinitely many pairwise non-associate factorizations into two irreducible atoms in $\cP$, proving that $\cP$ is neither a unique factorization domain nor a finite-factorization domain.
+
+For~(4), by~(2) every weight-$1$ CM abelian period $p(E, \Psi)$ divides $\pi$ in $\cP$ and is therefore a unit of $\cP[1/\pi]$. Conversely, let $u \in \cP[1/\pi]^\times$ be any unit. Then there exists an integer $r \ge 0$ such that both $a := \pi^r u$ and $b := \pi^r u^{-1}$ lie in $\cP$. Since $ab = \pi^{2r}$, part~(1) expresses $a = \lambda_1 \prod_{j=1}^{s(a)} p(E, \Psi_j^+)$ for a finite Galois CM field $E/\QQ$ (enlarged if necessary to contain $\QQ(i)$) and CM types $\Psi_j^+$ of $E$, while part~(2) expresses $\pi = \lambda_2\,p(E, \Psi_0)\,p(E, c\Psi_0)$ for any CM type $\Psi_0$ of $E$. Dividing $a$ by $\pi^r$ yields the stated signed-product representation of $u$ up to $k^\times$. This completes the proof of Theorem~\ref{thm:cm-units} and hence of Theorem~\ref{thm:cm-fact}.
+\end{proof}
+
+\section{Uniform Single-Fold Diophantine Arithmetic}\label{sec:uniform-sf}
+
+Write $\NN = \{0, 1, 2, \dots\}$. All rings in this section are commutative integral domains of characteristic zero, and all subrings contain the identity. A \emph{single-fold} definition of $S \subseteq R^r$ is a finite polynomial system in the input $\mathbf{x}$ and an auxiliary tuple $\mathbf{w}$ with precisely one solution $\mathbf{w} \in R^m$ for each $\mathbf{x} \in S$ and none for any other $\mathbf{x} \in R^r$. We count every auxiliary coordinate. Coefficients in $\ZZ[a]$ are specified by integer polynomials in one distinguished element $a$.
+
+Miller and Shlapentokh \cite[\S\S3--4]{MS22} established single-fold definitions of recursively enumerable sets of integers in rings of integral functions and in polynomial rings. We build on the idea of evaluating a Pell solution to read its index and an exponential of that index, while removing both parameter adaptation and the full-ring hypothesis so that a single fixed system over $\ZZ[a]$ works simultaneously across every intermediate unital subring with arbitrary nonconstant parameter $a$ and Laurent denominators. Three mechanisms drive this uniformity: Gauss's lemma on $4b - 5$ at $(5/4, 3/4)$ keeps all forward witnesses in $\ZZ[a]$ (requiring no rational inverses in $R$), Laurent big-cell embeddings compress any finite tuple into $K[\xi, \xi^{-1}]$ where $M = 4$ is the exact sharp integer beating the differential width bound ($(2M - 1)d = 7d > 6d = (M + 2)d$, Figure~\ref{fig:threshold}), and Chebyshev factorization $T_q(f) = \pm c^4$, $\ell U_{q-1}(f) = \pm 1$ eliminates even $q = 2$ Laurent-unit solutions via simple nonzero roots.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, >=Stealth, font=\small]
+  \colorlet{greenBold}{green!48!black}
+  \colorlet{greenDark}{green!30!black}
+  \colorlet{greenPale}{green!15}
+  \colorlet{redBold}{red!74!black}
+  \colorlet{redPale}{red!13}
+  \colorlet{blueBold}{blue!65!black}
+  \colorlet{openFill}{black!15}
+  \colorlet{frameGray}{black!40}
+
+  \draw[rounded corners=3.5pt, draw=frameGray, line width=0.55pt]
+    (0.00, 0.00) rectangle (15.60, 10.25);
+
+  \node[anchor=west, font=\scriptsize\bfseries] at (0.35, 9.88)
+    {(a) Sharpness of $M = 4$ (Theorem~\ref{thm:laurent-sf}): $\width(D)/d \ge 2M - 1$ vs.\ $\width(R_0)/d \le M + 2$};
+
+  \begin{scope}[shift={(1.55, 5.75)}]
+    \fill[redPale] (0.00, 0.00) rectangle (3.30, 3.36);
+    \fill[pattern=north east lines, pattern color=redBold!35] (0.00, 0.00) rectangle (3.30, 3.36);
+    \fill[greenPale] (3.30, 1.05) -- (11.55, 3.15) -- (11.55, 2.10) -- cycle;
+
+    \draw[->, black!80, line width=0.65pt] (0, 0) -- (12.00, 0) node[right, font=\scriptsize] {exponent $M$};
+    \draw[->, black!80, line width=0.65pt] (0, 0) -- (0, 3.55) node[right, font=\scriptsize] {width / $d$};
+
+    \foreach \mm in {1,2,3,4,5,6,7,8} {
+      \pgfmathsetmacro{\ux}{1.65*(\mm - 1)}
+      \draw[black!70, line width=0.45pt] (\ux, -0.07) -- (\ux, 0.07);
+      \node[below, font=\tiny] at (\ux, -0.08) {$\mm$};
+    }
+    \foreach \yy in {0,4,8,12,16} {
+      \pgfmathsetmacro{\vy}{0.21*\yy}
+      \draw[black!70, line width=0.45pt] (-0.07, \vy) -- (0.07, \vy);
+      \node[left, font=\tiny] at (-0.09, \vy) {$\yy$};
+    }
+
+    \draw[greenBold, line width=1.35pt] (0.00, 0.21) -- (11.55, 3.15);
+    \node[anchor=south east, font=\scriptsize\bfseries, text=greenBold, rotate=14.3] at (11.45, 3.18)
+      {$\width(D)/d \ge 2M - 1$};
+
+    \draw[redBold, line width=1.25pt, dashed] (0.00, 0.63) -- (11.55, 2.10);
+    \node[anchor=north east, font=\scriptsize\bfseries, text=redBold, rotate=7.2] at (11.45, 2.02)
+      {$\width(R_0)/d \le M + 2$};
+
+    \filldraw[fill=white, draw=redBold, line width=0.9pt] (3.30, 1.05) circle (2.6pt);
+    \node[anchor=north, font=\tiny\bfseries, text=redBold, fill=white, fill opacity=0.92, text opacity=1, inner sep=1pt] at (3.30, 0.85)
+      {tie at $M=3$ ($5 = 5$)};
+
+    \draw[greenDark, line width=1.3pt] (4.95, 1.26) -- (4.95, 1.47);
+    \node[diamond, fill=blue!72!black, draw=white, line width=0.55pt, inner sep=2.2pt] at (4.95, 1.47) {};
+    \filldraw[fill=redBold, draw=black, line width=0.5pt] (4.95, 1.26) circle (2.1pt);
+    \draw[<-, greenDark, line width=0.8pt] (4.95, 1.56) -- (4.95, 2.40);
+    \node[anchor=south, font=\scriptsize\bfseries, text=greenDark, fill=white, fill opacity=0.94, text opacity=1,
+          draw=greenDark!65, rounded corners=1.5pt, inner sep=2.2pt, align=center] at (4.95, 2.44)
+      {\textbf{Sharp $M = 4$:} $7d > 6d \implies R_0 = 0$\\[-1pt]
+       {\tiny ($g(y^2 = x^8 - 1) = 3 > 0$, no $\sqrt{D}$ in $K(\xi)$)}};
+  \end{scope}
+
+  \draw[frameGray, dashed, line width=0.45pt] (0.35, 5.10) -- (15.25, 5.10);
+
+  \node[anchor=west, font=\scriptsize\bfseries] at (0.35, 4.74)
+    {(b) Affine-curve region $M > 2(s + g)$ (Thm.~\ref{thm:curve-sf}) \& adjunction bound $M(z) = 3nB + 3$ (App.~\ref{app:adjunctions})};
+
+  \begin{scope}[shift={(1.55, 0.72)}]
+    \fill[greenPale] (0.00, 0.00) -- (11.50, 2.90) -- (11.50, 3.48) -- (0.00, 3.48) -- cycle;
+    \fill[openFill] (0.00, 0.00) -- (11.50, 0.00) -- (11.50, 2.90) -- cycle;
+
+    \draw[greenDark, line width=1.25pt] (0.00, 0.00) -- (11.50, 2.90);
+
+    \draw[->, black!80, line width=0.65pt] (0, 0) -- (12.00, 0) node[right, font=\scriptsize] {$s + g$};
+    \draw[->, black!80, line width=0.65pt] (0, 0) -- (0, 3.65) node[right, font=\scriptsize] {exponent $M$};
+
+    \foreach \sg in {0,2,4,6,8,10} {
+      \pgfmathsetmacro{\ux}{1.15*\sg}
+      \draw[black!70, line width=0.45pt] (\ux, -0.07) -- (\ux, 0.07);
+      \node[below, font=\tiny] at (\ux, -0.08) {$\sg$};
+    }
+    \foreach \mm in {0,4,8,12,16,20,24} {
+      \pgfmathsetmacro{\vy}{0.145*\mm}
+      \draw[black!70, line width=0.45pt] (-0.07, \vy) -- (0.07, \vy);
+      \node[left, font=\tiny] at (-0.09, \vy) {$\mm$};
+    }
+
+    \node[diamond, fill=blue!72!black, draw=white, line width=0.55pt, inner sep=2.2pt] at (2.30, 0.58) {};
+    \node[anchor=west, font=\tiny\bfseries, text=greenDark, fill=white, fill opacity=0.92, text opacity=1,
+          inner sep=1.5pt, rounded corners=1.2pt, align=left] (lbox) at (0.28, 1.56)
+      {Laurent improvement (Thm.~\ref*{thm:laurent-sf}):\\[-0.5pt]$(s{+}g = 2, M = 4)$ on boundary};
+    \draw[<-, greenDark, line width=0.75pt] (2.25, 0.70) -- (2.00, 1.32);
+
+    \node[anchor=west, font=\tiny\bfseries, text=blueBold, fill=white, fill opacity=0.92, text opacity=1,
+          inner sep=1.4pt, rounded corners=1.2pt, align=left] (adjbox) at (0.28, 2.61)
+      {Finite adjunction $\widetilde{\cP}_z$ (App.~\ref*{app:adjunctions}):\\[-0.5pt]$M(z) = 3nB + 3$, e.g.\ $(5, 18)$, $18 > 10$};
+    \filldraw[fill=blueBold, draw=white, line width=0.6pt] (5.75, 2.61) circle (3.0pt);
+    \draw[<-, blueBold, line width=0.75pt] (5.60, 2.61) -- (adjbox.east);
+
+    \node[anchor=west, font=\scriptsize\bfseries, text=greenDark] at (0.35, 3.22)
+      {PROVED: uniform single-fold on all $R \subseteq K[C \setminus S]$ ($M > 2s + 2g$)};
+    \node[anchor=east, font=\scriptsize\bfseries, text=black!75, rotate=14.1] at (11.20, 2.66)
+      {$M = 2(s + g)$};
+    \node[font=\scriptsize, text=black!75] at (8.50, 0.80) {Below curve threshold ($M \le 2s + 2g$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Quantitative thresholds governing uniform single-fold two-Pell arithmetic in Section~\ref{sec:uniform-sf} and Appendix~\ref{app:adjunctions}. \emph{Panel~(a) (Theorem~\ref{thm:laurent-sf}):} Over $K[\xi, \xi^{-1}]$, the lower bound $\width(D)/d \ge 2M - 1$ (solid green) crosses the upper bound $\width(R_0)/d \le M + 2$ (dashed red) at $M = 3$, making $M = 4$ the exact minimal integer opening the strict gap $6d < 7d$ that forces $R_0 = 0$. \emph{Panel~(b) (Theorem~\ref{thm:curve-sf} and Theorem~\ref{thm:adjunctions}):} For a general punctured curve $C \setminus S$ of genus $g$ with $s = |S|$ punctures, every $M > 2(s + g)$ (green half-plane) yields uniform single-fold arithmetic across all unital subrings $R \subseteq K[C \setminus S]$, with the Laurent theorem sharpening the $(s + g = 2)$ case to $M = 4$ and the finite-adjunction bound $M(z) = 3nB + 3$ landing strictly inside the proved half-plane.}
+\label{fig:threshold}
+\end{figure}
+
+\subsection{The Uniform Laurent Two-Pell Theorem}\label{subsec:laurent-sf}
+
+\begin{theorem}[Uniform Laurent theorem]\label{thm:laurent-sf}
+Suppose $a \in R$ and every finite subset of $R$ containing $a$ lies in a subring admitting an injection into a Laurent polynomial ring in finitely many variables over a field of characteristic zero, with the image of $a$ nonconstant. Then the tests \eqref{eq:pell-I}--\eqref{eq:pell-N} below with $M = 4$ define $\ZZ$ and $\NN$ single-fold in $R$. For each integer $r \ge 1$ and each recursively enumerable $S \subseteq \ZZ^r$, one polynomial over $\ZZ[a]$ defines $S$ single-fold in $R^r$, uniformly for all such $R$ and $a$. In particular, there is a fixed integer polynomial $H(A, T, \mathbf{W})$ such that solvability of
+\[
+  H(a, j, \mathbf{W}) = 0, \qquad j \in \NN,
+\]
+in $R$ is undecidable as a function of $j$, although every instance has at most one solution.
+\end{theorem}
+
+For a positive integer $M$, let $I_{a,M}(n)$ consist of two systems, one for each expression $c = a$ and $c = a + n$, with separate unknowns $X, Y, H_0, J$ in each system. Abbreviate $b = c^M$ and $D = b^2 - 1$. The equations are
+\begin{equation}\label{eq:pell-I}
+  X^2 - D Y^2 = 1, \qquad X - 1 = (b - 1) H_0, \qquad bXY - n = DJ.
+\end{equation}
+Define $N_{a,M}(n)$ by $I_{a,M}(n)$, $I_{a,M}(m)$, and one further equation
+\begin{equation}\label{eq:pell-N}
+  4X + 3Y - 4m = (4b - 5) Z,
+\end{equation}
+where $m, Z$ are additional unknowns and $b, X, Y$ in \eqref{eq:pell-N} belong to the $c = a$ test for $n$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:laurent-sf}]
+\emph{Forward solutions.} In the free rank-two algebra $\ZZ[b, w]/(w^2 - b^2 + 1)$ with indeterminate $b$, put $v = b + w$. Its inverse is $b - w$. For an integer $n$, write
+\[
+  v^n = X_n(b) + w Y_n(b).
+\]
+The norm is $1$ and $X_n(1) = 1$. Modulo $D$ we have $b^2 = 1$ and $w^2 = 0$, so the binomial identity, valid also for negative exponents, gives $X_n \equiv b^n$ and $Y_n \equiv n b^{n-1}$. Consequently $b X_n Y_n \equiv n \pmod{D}$, so both polynomial quotients in \eqref{eq:pell-I} exist in $\ZZ[b]$. When $n \ge 0$, choose $m = 2^n$. Evaluation at $(b, w) = (5/4, 3/4)$ gives
+\[
+  4 X_n(5/4) + 3 Y_n(5/4) = 4 \cdot 2^n.
+\]
+The numerator in \eqref{eq:pell-N} is divisible by $4b - 5$ over $\QQ[b]$ and hence over $\ZZ[b]$ by primitivity and Gauss's lemma. Substitution in these identities provides witnesses in $\ZZ[a]$ for every $a$, including specializations at which a displayed divisor vanishes.
+
+\emph{Reduction to one Laurent variable.} For the converse, embed a subring containing the entire finite tuple being tested as in the theorem. Retain a variable $\xi$ on which $a$ depends, absorbing the remaining variables into the coefficient field and taking its algebraic closure $K$. This gives an injection into $K[\xi, \xi^{-1}]$. Throughout this proof, the degree of a nonconstant rational function is its degree as a map of complete curves, and the degree of a constant is zero.
+
+First use any test in \eqref{eq:pell-I} for which $c$ is nonconstant. Let $d_0, d_\infty$ be its pole orders at $0, \infty$, recorded as zero at regular points. Its degree is $d = d_0 + d_\infty > 0$. Since at least one boundary point is a pole, $c$ on $K^\times$ misses at most one finite value; thus both $b = 1$ and $b = 5/4$ are attained. The width of a nonzero Laurent polynomial is the difference of its extreme exponents; width is additive on products and equals the number of zeros on $K^\times$ counted with multiplicity. Since $D = c^8 - 1$ has $8d$ zeros on the projective line and at most one boundary point can contribute zeros, with contribution at most $d$ there, we have
+\begin{equation}\label{eq:width-D}
+  \width(D) \ge 7d.
+\end{equation}
+Moreover $D$ is nonsquare in $K(\xi)$: a square root would give a nonconstant morphism from the projective line to the smooth projective model of $y^2 = x^8 - 1$, which has genus $3$ by Riemann--Hurwitz, a contradiction.
+
+\emph{A differential of small width.} Pass to the quadratic field with $w^2 = D$, and set $u = X + wY$ and $v = b + w$. Both have norm $1$. Writing primes for derivatives with respect to $\xi$, we have $w w' = b b'$ and $X X' - D Y Y' - b b' Y^2 = 0$. Multiplying $u'$ by $X - wY$ and $v'$ by $b - w$ therefore gives
+\begin{equation}\label{eq:small-width}
+  \frac{u'}{u} - n\,\frac{v'}{v} = \frac{R_0}{w}, \qquad R_0 = D(X Y' - Y X') + b'(bXY - n).
+\end{equation}
+In particular $D$ divides $R_0$ in the Laurent ring $K[\xi, \xi^{-1}]$. Let $e_0, e_\infty$ be the pole orders of the proposed index $n$. Logarithmic differentials have at most simple poles, since locally a function is a power of a uniformizer times a unit. Above $\xi = 0$ with ramification index $h$, the order of $d\xi$ is $h - 1$, so $u'/u$ and $v'/v$ have order at least $-h$. Above $\infty$ the order of $d\xi$ is $-h - 1$, giving lower bound $h$ instead. At either point $w$ has pole order at most $h$ times the corresponding pole order of $b$. Applying these bounds to \eqref{eq:small-width} and dividing orders by $h$ on return to the base, the exponents of a nonzero $R_0$ lie in
+\[
+  [-4d_0 - e_0 - 1,\; 4d_\infty + e_\infty - 1].
+\]
+
+If $n$ is nonconstant, choose a boundary pole of maximal order $e > 0$. Since $(a + n) - a = n$, at least one of the two tests has $c$ with pole order at least $e$ there; use that test. We have $e_0 + e_\infty \le 2e \le 2d$, so a nonzero $R_0$ would have width at most $4d + 2d = 6d$, contradicting \eqref{eq:width-D} and divisibility $D \mid R_0$ (Figure~\ref{fig:threshold}(a)). Hence
+\begin{equation}\label{eq:dlog-eq}
+  d\log u = n\,d\log v.
+\end{equation}
+Above the chosen pole, $v + v^{-1} = 2b$ has a pole. Thus $v$ has a zero or a pole, and $d\log v$ has a simple pole with nonzero residue in characteristic zero. Multiplication by $n$ produces a pole of order greater than $1$, contradicting \eqref{eq:dlog-eq}. This forces $n \in K$. Both choices of $c$ are now nonconstant, and the same width bound with $e_0 = e_\infty = 0$ gives \eqref{eq:dlog-eq} for each test.
+
+\emph{Integrality and the sign.} The function $v$ is nonconstant. Comparing residues of \eqref{eq:dlog-eq} at a pole of $v$ gives $n = p/q$ with $p, q \in \ZZ$, $q > 0$, and $\gcd(p, q) = 1$. Now $u^q / v^p$ has zero differential, so it belongs to $K$ by characteristic zero and algebraic closedness; its norm is $1$, hence it equals $\pm 1$. Take integers $r, h$ with $rp + hq = 1$. Then
+\[
+  z = u^r v^h = f + w\ell, \qquad z^q = \pm v,
+\]
+where $f, \ell$ are Laurent polynomials because the inverses are the conjugates. As $z^{-1} = f - w\ell$, the recurrence obtained by multiplication by $z + z^{-1} = 2f$ gives
+\begin{equation}\label{eq:cheb}
+  T_q(f) = \pm b, \qquad \ell\,U_{q-1}(f) = \pm 1,
+\end{equation}
+where $T_j$ and $U_j$ are the Chebyshev polynomials with initial terms $T_0 = 1, T_1 = x$ and $U_0 = 1, U_1 = 2x$, both satisfying $P_{j+1} = 2x P_j - P_{j-1}$. In particular $f$ is nonconstant. The $q - 1$ roots of $U_{q-1}$ are distinct, as follows by substituting $x = (t + t^{-1})/2$ and taking $t^{2q} = 1$, $t \neq \pm 1$, modulo inversion. For $q \ge 3$, \eqref{eq:cheb} would require $f$ to miss two or more finite values on $K^\times$. For $q = 2$, it would make $f$ a Laurent unit $\lambda \xi^j$ with $\lambda \neq 0$ and $j \neq 0$; then $c^4 = \pm (2\lambda^2 \xi^{2j} - 1)$, impossible because the right-hand side has a simple nonzero root. Thus $q = 1$ and $u = \pm v^n$. The congruence for $X$ in \eqref{eq:pell-I} at $b = 1$ fixes the positive sign.
+
+Consequently the solutions for $X, Y$ in each test are exactly the canonical ones. The two divisors in \eqref{eq:pell-I} are nonzero, so $H_0, J$ are uniquely determined. This proves the assertion for $\ZZ$. In \eqref{eq:pell-N}, $n, m$ are now integers; evaluation at a point with $b = 5/4$ gives $m = 2^n$, which is integral precisely for $n \ge 0$, and $Z$ is uniquely determined since $4b - 5$ is nonzero. Injectivity carries all conclusions back to $R$.
+
+\emph{From natural numbers to arbitrary recursively enumerable sets.} By \cite[Theorem~1.1]{OAI-SF}, for each $n \ge 1$ and every recursively enumerable $S_0 \subseteq \NN^n$, there exist $m \ge 1$ and an integer polynomial $P$ in $n + m$ variables such that for every $\mathbf{a} \in \NN^n$,
+\[
+  \#\{\mathbf{w} \in \NN^m : P(\mathbf{a}, \mathbf{w}) = 0\} = \one_{S_0}(\mathbf{a}).
+\]
+For $S \subseteq \ZZ^r$, apply this to $S_0 = \{(\mathbf{p}, \mathbf{q}) \in \NN^{2r} : \mathbf{p} - \mathbf{q} \in S\}$. Impose $x_i = p_i - q_i$ and $p_i q_i = 0$ for each $i$, giving the unique positive and negative parts for integer inputs, and require $N_{a,M}$ of each $p_i, q_i$ and each of the $m$ witnesses. All witnesses are unique for members, and a noninteger input cannot pass. For fixed integer inputs belonging to $S$, the forward witnesses are evaluations of integer polynomials in $a$ by the construction above.
+
+Combine equations $U = 0, V = 0$ repeatedly by imposing
+\begin{equation}\label{eq:combine}
+  U^2 - (a^{2M} - 1) V^2 = 0.
+\end{equation}
+No extra witnesses are introduced: a solution with $V \neq 0$ would give a square root of $a^{2M} - 1$ in the one-variable field used above (applying the embedding to the finite list including the purported solution and taking $c = a$). For a fixed recursively enumerable undecidable set $S \subseteq \NN$ regarded as a subset of $\ZZ$, this yields the fixed polynomial $H$ in the theorem; substituting $T = j$ reduces membership in $S$ to one instance of the at-most-one-solution promised problem.
+\end{proof}
+
+\subsection{Affine Curves and Finitely Generated Characteristic-Zero Domains}\label{subsec:curves-fg}
+
+\begin{theorem}[Uniform affine-curve theorem]\label{thm:curve-sf}
+Let $C$ be a smooth projective geometrically connected curve of genus $g$ over a field of characteristic zero, and let $S \subset C$ consist of $s$ geometric points removed from $C$. Suppose a unital subring $R$ of the functions regular off $S$ contains a nonconstant element $a$. Then all the conclusions of Theorem~\ref{thm:laurent-sf} hold with any integer $M > 2s + 2g$, with formulas depending only on $M$ and the prescribed recursively enumerable set. More generally, it suffices that every finite list including $a$ embeds, in the sense of Theorem~\ref{thm:laurent-sf}, into such a ring of functions with $a$ nonconstant and $M > 2s + 2g$.
+\end{theorem}
+
+\begin{proof}
+Work over the algebraic closure $K$ of the constant field; we have $s \ge 1$. For a nonconstant choice of $c$ in \eqref{eq:pell-I}, let $d$ be its degree. With $b = c^M$ and $D = c^{2M} - 1$, the zeros of $D$ off $S$ have total multiplicity at least $(2M - s)d$, since each point in $S$ contributes at most $d$. Both $b = 1$ and $b = 5/4$ occur off $S$ because each corresponds to $M > s$ distinct values of $c$. A square root of $D$ would yield a nonconstant morphism to the smooth projective model of $y^2 = x^{2M} - 1$, of genus $M - 1 > g$, contradicting Riemann--Hurwitz.
+
+Pass to the smooth projective curve of the quadratic extension obtained by adjoining $w$ with $w^2 = D$. The differential on the left of
+\begin{equation}\label{eq:curve-diff}
+  \eta = D(X\,dY - Y\,dX) + (bXY - n)\,db = w(d\log u - n\,d\log v)
+\end{equation}
+is defined on the base curve $C$, and the equality is read after pullback. By \eqref{eq:pell-I}, its vanishing divisor off $S$ dominates that of $D$ there whenever $\eta \neq 0$. For $P \in S$, write $d_P, e_P$ for the pole orders of $c, n$. At a point above $P$ of ramification index $h$, the right-hand side has order at least $-h(M d_P + e_P) - 1$. Pullback multiplies the order of a nonzero differential by $h$ and adds $h - 1$, so on the base curve $C$ the pole order of $\eta$ at $P$ is at most $M d_P + e_P + 1$.
+
+If $n$ is nonconstant, choose the larger-degree member of $\{a, a + n\}$, breaking ties arbitrarily. Its degree $d$ is at least $\deg(n)/2$ by the pole divisor bound for a difference, and it shares a pole with $n$ (otherwise the other member would have degree $d + \deg(n)$). For constant $n$, either choice works. If $\eta \neq 0$, comparing with the degree $2g - 2$ of a canonical divisor yields
+\[
+  (2M - s)d \le M d + \deg(n) + s + 2g - 2 \le M d + 2d + s + 2g - 2.
+\]
+This is impossible since $(M - s - 2)d > s + 2g - 2$ for $M > 2s + 2g$ and $d \ge 1$ (Figure~\ref{fig:threshold}(b)). Thus \eqref{eq:dlog-eq} holds. At a shared pole we obtain the same contradiction as in Theorem~\ref{thm:laurent-sf}, so $n$ is constant. Applying \eqref{eq:curve-diff} now to both tests, the residue and norm arguments give \eqref{eq:cheb} with $f, \ell$ regular off $S$.
+
+If $q \ge 2$, every point above a root of $U_{q-1}$ under the map $f$ lies in $S$ by \eqref{eq:cheb}. The identity
+\[
+  T_q(x)^2 - 1 = (x^2 - 1)\,U_{q-1}(x)^2
+\]
+follows from the Chebyshev recurrence (or by multiplying $z^q$ by $z^{-q}$). Hence the zeros of $D = T_q(f)^2 - 1$ in $S$ have total multiplicity at least
+\[
+  2(q - 1)\deg(f) = 2(q - 1)\,Md/q \ge Md > sd,
+\]
+contradicting the upper bound $sd$ there. Thus $q = 1$. The specializations at $1$ and $5/4$, the forward witnesses, and \eqref{eq:combine} yield the remaining assertions of Theorem~\ref{thm:laurent-sf}. The argument uses only the finite list of entries being tested.
+\end{proof}
+
+\begin{corollary}[Simultaneous finite-type theorem]\label{cor:fg-domains}
+For every finitely generated characteristic-zero domain $A$, there exists a single integer $M(A) \ge 4$ working simultaneously for every $a \in A$ transcendental over $\QQ$ and every unital subring $\ZZ[a] \subseteq R \subseteq A$. The same holds for $A$ of finite type over a characteristic-zero field $F_0$, with $a$ transcendental over $F_0$.
+\end{corollary}
+
+\begin{proof}
+In the first case put $F_0 = \QQ$ inside the fraction field $L = \Frac(A)$. Choose a transcendence basis $t_1, \dots, t_h$ of $L/F_0$; if $h = 0$ the assertion is vacuous. For each $i$, let $k_i$ be the algebraic closure of $F_0(t_j : j \neq i)$ inside an algebraic closure of $L$. The compositum $L k_i$ is finite over $k_i(t_i)$. On its smooth projective model $C_i/k_i$, let $S_i$ contain the poles of all members of a fixed finite generating set for $A$ over $\ZZ$ or $F_0$, respectively. Thus $A$ embeds into the functions regular off $S_i$.
+
+Some such embedding makes $a$ nonconstant: the differentials $dt_i$ form a basis of $\Omega^1_{L/F_0}$ by separability, and $da \neq 0$ since $a$ can be extended to a transcendence basis, so a partial derivation nonzero on $a$ extends to the algebraic closure and kills the corresponding $k_i$. Choosing $M(A) \ge 4$ with $M(A) > 2 \max_i |S_i| + 2 \max_i g(C_i)$ and applying Theorem~\ref{thm:curve-sf} in that embedding completes the proof of Corollary~\ref{cor:fg-domains} and hence of Theorem~\ref{thm:uniform-sf}.
+\end{proof}
+
+\section{Polynomial Equations Over Period Rings and the Full Period Field}\label{sec:period-h10}
+
+As throughout, $k = \overline{\QQ}$, $\Ralg = k \cap \RR$, and $\cF = \Frac(\cP)$. Because $\pi$ is real, $\cP[1/\pi] \cap \RR = \cPR[1/\pi]$. By $\Hten(R; a_1, \dots, a_j)$ we mean the problem of deciding solvability in $R$ of polynomial equations with coefficients specified by elements of $\ZZ[T_1, \dots, T_j]$ evaluated at the indicated parameters. A statement with algebraic coefficients uses the standard effective encoding by minimal polynomials and isolating data. We specify below where a single equation suffices.
+
+\subsection{The Sharp Parameter Dichotomy on Period Rings}\label{subsec:dichotomy}
+
+\begin{theorem}[Sharp parameter dichotomy across period rings and subrings]\label{thm:period-dichotomy}
+For each of the four whole rings
+\[
+  \cP, \qquad \cPR, \qquad \cP[1/\pi], \qquad \cPR[1/\pi],
+\]
+solvability of finite polynomial systems with algebraic coefficients \textup{(}in $k$ for $\cP, \cP[1/\pi]$, and in $\Ralg$ for $\cPR, \cPR[1/\pi]$\textup{)} is decidable. With any one transcendental element of the respective ring named, the problem is undecidable. In fact, the single-fold conclusions of Theorem~\ref{thm:laurent-sf} hold with $M = 4$ simultaneously for all transcendental $a \in \cP[1/\pi]$ and all unital subrings $\ZZ[a] \subseteq R \subseteq \cP[1/\pi]$.
+\end{theorem}
+
+\begin{proof}
+For the two complex rings $\cP$ and $\cP[1/\pi]$, a solution in the ring is a solution in $\CC$, and Hilbert's Nullstellensatz then supplies a solution in $k$, which is contained in both rings; ideal membership for $1$ decides existence. For the two real rings $\cPR$ and $\cPR[1/\pi]$, the analogous equivalence with solvability in $\Ralg$ follows from Tarski's quantifier elimination for real closed fields, which also decides existence. (These positive algorithms rely on the full algebraic constant field; for instance, the subring $\ZZ \subset \cPR$ already has undecidable solvability with integer coefficients.)
+
+For the negative result, take any finite list in $R$ containing $a$. The $k$-algebra it generates in $\cP[1/\pi]$ embeds by Theorem~\ref{thm:poly-embed}(2) into a polynomial ring with Laurent variables over $k$, in which the transcendental element $a$ remains nonconstant. Inverting the remaining variables and restricting to the subring generated by the list gives the hypothesis of Theorem~\ref{thm:laurent-sf} with $M = 4$. The forward witnesses lie in $\ZZ[a]$ regardless of which integers are units of $R$. No computable presentation or recursively enumerable positive existential theory of $R$ is assumed: for example, $\ZZ[1/p : p \in S][a]$ for a non-r.e.\ set of primes $S$ need not have recursively enumerable positive theory, yet the same fixed $\ZZ[a]$-witness family reduces an undecidable recursively enumerable subset of $\NN$ single-fold into $R$.
+\end{proof}
+
+\subsection{Removing the Parameter by a Universal Quantifier}\label{subsec:ae-undec}
+
+\begin{theorem}[Parameter-free $\forall\exists^+$ undecidability]\label{thm:ae-undec}
+In each of the four rings $\cP$, $\cPR$, $\cP[1/\pi]$, and $\cPR[1/\pi]$, every recursively enumerable subset of $\ZZ^r$ is definable without parameters by a positive formula with one universal variable followed by existential variables. In particular, $\ZZ$ has such a definition, and the parameter-free positive universal-existential \textup{(}$\forall\exists^+$\textup{)} theory is undecidable even with one universal variable and one polynomial equation.
+\end{theorem}
+
+\begin{proof}
+Write the polynomial obtained in Theorem~\ref{thm:laurent-sf} for $S \subseteq \ZZ^r$ as $P_S(A, \mathbf{x}, \mathbf{W})$ with integer coefficients. Consider the parameter-free formula
+\begin{equation}\label{eq:ae-def}
+  \forall A\;\exists \mathbf{W} \quad P_S(A, \mathbf{x}, \mathbf{W}) = 0.
+\end{equation}
+For $\mathbf{x} \in S$, the natural-number representation has a fixed witness and the further witnesses constructed in Section~\ref{sec:uniform-sf} are polynomials in $A$ with integer coefficients. The original system holds identically before specialization, so \eqref{eq:ae-def} holds even at exceptional values of $A$ where some divisor vanishes or \eqref{eq:combine} ceases to encode a conjunction. Conversely, specialize $A$ to $\pi$, a transcendental element of each of the four rings; Theorem~\ref{thm:period-dichotomy} forces $\mathbf{x} \in S$. Taking $S = \ZZ$ yields the integer predicate, and taking an undecidable recursively enumerable subset of $\NN$ and substituting integer numerals for its input proves the last assertion (since an equation with integer coefficients may always be written as an equality of polynomials with nonnegative coefficients).
+
+For the two ordinary rings $\cP$ and $\cPR$, one can also use the unit equality $\cP^\times = k^\times$ (Corollary~\ref{cor:ord-units}) directly (likewise $\cPR^\times = \Ralg^\times$). For an input $z$, require
+\[
+  \forall A\;\exists L, X, Y, J \quad (z = 0 \;\lor\; zL = 1) \;\land\; X^2 - (A^2 - 1) Y^2 = 1 \;\land\; Y - z = (A - 1) J.
+\]
+Integer inputs have the witnesses from the powers of $A + \sqrt{A^2 - 1}$. For the converse, set $A = \pi$. The unit test forces $z$ to be algebraic. By Theorem~\ref{thm:poly-embed}(1), the finite list embeds into a polynomial ring over $k$ with $A$ nonconstant; retain one variable on which $A$ depends and pass to the field of the remaining variables as coefficients. If $Y \neq 0$, comparison of leading terms gives $\deg X = \deg A + \deg Y$ and allows a sign $\epsilon = \pm 1$ for which $AY + \epsilon X$ has degree $\deg A + \deg Y$. Then
+\[
+  AY - \epsilon X = \frac{Y^2 - 1}{AY + \epsilon X}
+\]
+is zero or has smaller degree than $Y$, giving the new second coefficient after multiplication by $A - \epsilon\sqrt{A^2 - 1}$. Descent terminates at $Y = 0$, $X = \pm 1$, so the original solution is a signed integral power. Reducing modulo the nonconstant polynomial $A - 1$ gives $Y \equiv \pm j$ for an integer $j$, and since $z$ is constant, $z = \pm j$.
+\end{proof}
+
+\subsection{Hilbert's Tenth Problem Over the Full Period Field}\label{subsec:field-h10}
+
+\begin{theorem}[Two-parameter undecidability and one-parameter Turing equivalence over $\cF$]\label{thm:field-h10-basic}
+The problem $\Hten(\cF; \pi, \log 2)$ is undecidable \textup{(}even for a single equation\textup{)}. The problem $\Hten(\cF; \pi)$ is Turing-equivalent to $\Hten(k(t); t)$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:global-rat}(1)--(2) provides a pure transcendence basis of $\cF/k$ starting with $\pi, \log 2$. A polynomial system over an infinite field $L$ has a solution in a purely transcendental extension of $L$ if and only if it has one in $L$: only finitely many extra variables occur in the coordinates of a solution, and one may specialize them to elements of $L$ avoiding the zero locus of the product of the denominators. Thus with two named parameters $\pi, \log 2$ we may work in $k(t, u)$, and with one parameter $\pi$ in $k(t)$, by renaming the corresponding independent variables without changing the input polynomials. This proves both reductions in the one-parameter Turing equivalence.
+
+Kim and Roush \cite{KR92} prove undecidability of solvability over $\CC(t, u)$ with coefficients in $\QQ(t, u)$, equivalently in $\ZZ[t, u]$ after clearing denominators. For these inputs, a solution over $\CC(t, u)$ exists if and only if one exists over $k(t, u)$: fix the finite monomial supports of the numerator and denominator polynomials of a given solution, regard all their coefficients as unknowns, clear denominators, and equate coefficients of $t, u$, choosing one nonzero coefficient in each denominator and imposing its invertibility with one extra variable. The resulting finite system over $k$ has a complex solution, hence a solution in $k$ by Hilbert's Nullstellensatz (without requiring an algorithm to find supports). The reverse implication is inclusion. Finally, combining finitely many equations $U = 0, V = 0$ over $k(t, u)$ repeatedly via $U^2 - t V^2 = 0$ (since $t$ is nonsquare in $k(t, u)$) shows that a single equation suffices.
+\end{proof}
+
+The strengthening of Theorem~\ref{thm:field-h10-basic} to an arbitrary algebraically independent pair $a, b$ (Theorem~\ref{thm:field-h10}(2)) is proved in Appendix~\ref{app:two-params}, and the stability of single-fold arithmetic under arbitrary finite complex adjunctions and normalization (Theorem~\ref{thm:dichotomy}(3)) is proved in Appendix~\ref{app:adjunctions}.
+
+\section{Discussion}\label{sec:discussion}
+
+The theorems of this paper settle the global birational structure of the period field $\cF = \Frac(\cP)$, the unit group of $\cP[1/\pi]$ and complete CM-factorization of divisors of $\pi^r$ in $\cP$, and the sharp decidability/undecidability dichotomy and uniform single-fold transfer for Hilbert's tenth problem across period rings, arbitrary unital subrings, finite complex adjunctions, and two-parameter period fields. Three natural open questions remain beyond our results:
+
+\needspace{5\baselineskip}
+\begin{openquestion}[Single-parameter Hilbert's tenth problem over $\cF$ and $\overline{\QQ}(t)$]\label{oq:h10-pi}
+Theorem~\ref{thm:field-h10}(3) establishes the exact Turing equivalence $\Hten(\cF; \pi) \equiv_T \Hten(\overline{\QQ}(t); t)$. Is $\Hten(\overline{\QQ}(t); t)$---and hence $\Hten(\cF; \pi)$---decidable or undecidable?
+\end{openquestion}
+
+\begin{openquestion}[Effective single-fold exponents for classical constant adjunctions]\label{oq:eff-M}
+Theorem~\ref{thm:dichotomy}(3) (Appendix~\ref{app:adjunctions}) establishes an existence bound $M(z) = 3nB + 3$ for every finite tuple $z \in \CC^r$, with explicit $M = 4$ for $r = 0$. For classical constants conjectured to be non-periods---such as Euler's number $e$ or the Euler--Mascheroni constant $\gamma$---as well as proven algebraic non-periods such as $\sqrt{\pi} \notin \cF$ \cite{Goe26NP}, can one determine sharp effective exponents $M(z)$, and in particular decide whether $e$ or $\gamma$ is transcendental over $\cF$ (in which case $n = 1$ and the Laurent embedding yields an explicit uniform exponent $M = 4$ over $\cP[1/\pi, e]$ or $\cP[1/\pi, \gamma]$)?
+\end{openquestion}
+
+\begin{openquestion}[Atomicity and factorization elasticity in $\cP$ beyond divisors of $\pi^r$]\label{oq:elasticity}
+Theorem~\ref{thm:cm-fact}(3)--(4) shows that every divisor of $\pi^r$ in $\cP$ factors into weight-$1$ CM atoms with exact well-defined length $s(a) \in \{0, \dots, 2r\}$ (half-factoriality on divisors of powers of $\pi$, despite infinitely many factorizations of $\pi$). Does every nonzero nonunit of $\cP$ admit a factorization into irreducible atoms (that is, is $\cP$ atomic), and are simple non-CM effective periods such as $\log 2$ or $\zeta(3)$ irreducible atoms of $\cP$?
+\end{openquestion}
+
+\appendix
+
+\section{Stability Under Arbitrary Finite Complex Adjunctions \texorpdfstring{\\ (Proof of Theorem~\ref{thm:dichotomy}(3))}{(Proof of Theorem 1.4(3))}}\label{app:adjunctions}
+
+\begin{theorem}[Uniform single-fold arithmetic across finite complex adjunctions and normalization]\label{thm:adjunctions}
+For any finite tuple $z = (z_1, \dots, z_r) \in \CC^r$, set $\cP_z := \cP[1/\pi, z_1, \dots, z_r]$ and let $\widetilde{\cP}_z$ be its integral closure in $\cF(z)$. There exists an integer $M(z) \ge 4$ \textup{(}an existence statement depending on an algebraic presentation of $z$, not claimed computable from arbitrary complex oracles\textup{)} for which the single-fold conclusions of Section~\ref{sec:uniform-sf} hold simultaneously for every transcendental $a \in \widetilde{\cP}_z$ and every unital subring
+\[
+  \ZZ[a] \subseteq R \subseteq \widetilde{\cP}_z.
+\]
+In particular, this applies to $\cP_z$ and its real part $\cP_z \cap \RR$ with parameters in the respective rings. For $r = 0$, one may take $M = 4$.
+\end{theorem}
+
+\begin{proof}
+Our goal is to represent any finite list in $\widetilde{\cP}_z$ containing $a$ on a punctured smooth projective curve on which $a$ is nonconstant, with the genus and the number of punctures bounded independently of both the finite list and $a$.
+
+\emph{Finite data.} Use the Tate-augmented comparison stages $V_i$ of Sections~\ref{sec:foundations}--\ref{sec:cm-fact}. Trivialize their torsors compatibly over $k$: fix one base point $p_0 \in \cT_0(k)$, which lifts to $p_i \in \cT_i(k)$ for every stage $V_i \supseteq V_0$ by surjectivity of $G_i(k) \twoheadrightarrow G_0(k)$ over the algebraically closed field $k$, so the fixed stage-$0$ data and width bound $B$ below are independent of $i$. Write $G_i$ for the connected Mumford--Tate groups and $F_i = k(G_i)$ for their function fields inside $\cF$; these fields exhaust $\cF$. Each finite list in $\cP[1/\pi]$ is contained in some $k[G_i]$, since the Tate coordinate $\pi$ is invertible there. The coordinate rings $k[G_i]$ are normal (being smooth), and the transition maps on them are injective by dominance. If an element of $\cF$ is integral over $\cP[1/\pi]$, place it in some $F_i$ and its monic equation in $k[G_i]$ by increasing $i$; normality puts the element in $k[G_i]$. Thus for the empty tuple ($r = 0$), the Laurent big-cell embedding yields Theorem~\ref{thm:laurent-sf} with $M = 4$ even for the normalization.
+
+Choose a transcendence basis $T$ of $\cF(z)/\cF$ among the $z_j$, and take a primitive element $\theta$ of the finite extension $\cF(z)/\cF(T)$ of degree $n$, with monic minimal polynomial $f$ (taking $\theta = 0$ if $n = 1$). Fix a stage denoted by $0$ containing in $F_0(T)$ all coefficients of $f$ and of the expressions for the $z_j$ as polynomials in $\theta$. Choose a nonzero $h \in k[G_0][T]$ so that these coefficients and the inverse discriminant of $f$ belong to $k[G_0][T, 1/h]$. For every later stage $V_i \supseteq V_0$, $f$ remains irreducible over $F_i(T)$ by irreducibility over $\cF(T)$, and over $k[G_i][T, 1/h]$ the algebra defined by $f$ is finite \'etale.
+
+\emph{Directions of bounded degree.} On $G_i \times \AAsp^{|T|}$, consider right translations by additive one-parameter subgroups, right translations by representatives of the Hodge cocharacter and its field conjugates, and translations of each affine coordinate separately. These directions generate a Zariski-dense subgroup: the additive groups generate the unipotent radical and the derived group of a Levi subgroup by the exponential map and root subgroups, while on the abelianization torus the conjugates of the Hodge cocharacter span the rational cocharacter space by the orbit argument of Lemma~\ref{lem:hodge-jump}(1). Conjugating each cocharacter into a fixed split maximal torus gives a representative over $k$ (since cocharacters there are integral tuples) and preserves its image in the torus quotient.
+
+Introduce an indeterminate $\xi$ as translation parameter. Each translation induces an automorphism of $F_i(T)(\xi)$ over $k(\xi)$ since the inverse translation is rational, and sends the regular functions in $k[G_i][T]$ into $F_i(T)[\xi, \xi^{-1}]$. For the fixed function $h$, the resulting Laurent polynomial is nonzero (evaluating at $\xi = 0$ for additive or affine translations, or at $\xi = 1$ for multiplicative translations, recovers the nonzero element $h \in k[G_0][T]$), and its width is bounded by $B - 2$ for some integer $B \ge 2$ independent of $i$ and of the direction. Indeed, express $h$ in entries of the fixed faithful representation at stage $0$, its inverse determinant, and the coordinates $T$: the projection of an additive subgroup acts by the exponential of a nilpotent matrix (polynomial of degree less than the fixed dimension, with determinant $1$), in a multiplicative direction the projected representation has the fixed list of Hodge cocharacter weights on stage $0$ (preserved by field conjugation and change of basis, keeping entries and inverse determinant in a fixed finite exponent range), and an affine translation has degree $1$. Applying these bounds to the fixed polynomial expression for $h$ yields $B$.
+
+\emph{Detecting the parameter.} Place $a$ and a finite tuple in $\widetilde{\cP}_z$ into a common $F_i(T)(\theta)$, increasing $i$ so that their monic integral equations over $\cP_z$ have coefficients in $k[G_i][T, 1/h, \theta]$. Some coefficient of the minimal polynomial of $a$ over $F_i(T)$ lies outside $k$, because $a$ is transcendental over $k$. At least one of the listed directions makes that coefficient vary with $\xi$: otherwise the rational function would be invariant under a Zariski-dense translation subgroup and hence constant.
+
+Apply the corresponding automorphism and map $\theta$ to a root of the transformed polynomial $f$ in an algebraic closure of $F_i(T)(\xi)$. This defines an embedding of $F_i(T)(\theta)$, since adjoining the indeterminate $\xi$ preserves irreducibility and the translation is an automorphism. For the same reason, the transformed minimal polynomial of $a$ is irreducible over $F_i(T)(\xi)$, and its root is transcendental over the untransformed coefficient field $F_i(T)$ (as any polynomial irreducible over $F_i(T)$ stays irreducible after adjoining $\xi$, whereas the transformed monic minimal polynomial has a coefficient varying with $\xi$).
+
+\emph{Uniform curve bounds.} Extend constants inside the same algebraic closure to an algebraic closure $K$ of $F_i(T)$; the image of $a$ remains nonconstant. Adjoining the chosen root of the transformed $f$ to $K(\xi)$ gives a function field of degree $m \le n$ over $K(\xi)$. On the projective line, discard $0$, $\infty$, and the zeros of the transformed $h$ in $K^\times$, at most $B$ points in total. Over the remaining open set, the transformed monic polynomial has regular coefficients and invertible discriminant; its finite \'etale algebra is normal, so the component selected by the root is unramified and the root is regular there. All elements of the finite list are regular there as well, by their monic equations and integrally closed local rings on the smooth curve.
+
+On the smooth projective model, the number of points removed is at most $mB \le nB$. In characteristic zero, the total ramification above any point is at most $m - 1$, so Riemann--Hurwitz gives $2g - 2 \le -2m + mB$. Consequently,
+\[
+  M(z) = 3nB + 3
+\]
+strictly exceeds twice the number of punctures plus twice the genus (Figure~\ref{fig:threshold}(b)), so the finite-list form of Theorem~\ref{thm:curve-sf} applies. The bound depends on the fixed algebraic presentation of the tuple, with no requirement that such a presentation be computable from oracles for arbitrary complex numbers.
+\end{proof}
+
+\section{Arbitrary-Pair Undecidability Over General Function Fields \texorpdfstring{\\ (Proof of Theorem~\ref{thm:field-h10}(2))}{(Proof of Theorem 1.5(2))}}\label{app:two-params}
+
+Theorem~\ref{thm:field-h10-basic} can be strengthened to allow an arbitrary algebraically independent pair of parameters, even when the pair does not extend to a pure transcendence basis. Building on the elliptic encoding and conic tests of Kim--Roush \cite{KR92} and Eisentr\"ager \cite[\S\S3--5]{Eis04} (whose Theorem~1.2 supplies two parameters adapted to the variety), we remove parameter adaptation completely by selecting two rational linear forms in the prescribed pair and varying quadratic characters on each of the two pencils.
+
+\begin{theorem}[Arbitrary-pair undecidability over characteristic-zero function fields]\label{thm:arbitrary-pair}
+Let $k_0$ be an algebraically closed field of characteristic zero, let $K$ be a finitely generated field extension of $k_0$, and let $a, b \in K$ be algebraically independent over $k_0$. Then polynomial solvability over $K$ with coefficients in $\ZZ[a, b]$ is undecidable, even for a single equation. The same holds with the ambient field replaced by any purely transcendental extension of $K$. In particular, $\Hten(\cF; a, b)$ is undecidable for every pair of periods or period quotients $a, b \in \cF$ algebraically independent over $\overline{\QQ}$.
+\end{theorem}
+
+\begin{proof}
+We first arrange that each one-variable subfield has no extra algebraic functions in $K$. Take a smooth integral model on which $(a, b)$ defines a dominant morphism to the affine plane. By Bertini irreducibility in characteristic zero for the linear system generated by $1, a, b$, the inverse image of a general line is geometrically integral, since the image has dimension $2$ (equivalently, resolve the rational map of a smooth projective model to the projective plane and restrict general hyperplane sections to this open). For all but finitely many slopes $\tau$, the general line $a + \tau b = \text{constant}$ belongs to the Bertini open. Choose two distinct rational such slopes; for each resulting $t = a + \tau b$, the generic fiber over $k_0(t)$ is geometrically integral, so $k_0(t)$ is algebraically closed in $K$. The two functions $t_1, t_2$ are algebraically independent over $k_0$.
+
+\emph{Rank-one twists in a prescribed pencil.} Use the elliptic curve $E : y^2 = P(x) = x^3 + x + 1$ and the point $T = (0, 1)$. Its nonintegral rational $j$-invariant $6912/31$ excludes complex multiplication, and $x(2T) = 1/4$, so $T$ has infinite order by Nagell--Lutz. Fix one of the two $t$ and put $D_0 = k_0(t)$. For $\lambda \in \QQ^\times$, set $z = \lambda t$, $d = P(z)$, and consider the quadratic twist
+\[
+  E_d : d y^2 = P(x).
+\]
+Over $D_0$, the group $E_d(D_0)$ is generated by $(z, 1)$ modulo $E_d[2]$: indeed $D_0(\sqrt{d})$ is the function field of $E$, and $D_0$-points of $E_d$ correspond to odd rational maps $E \dashrightarrow E$, every one of which is a morphism and hence the sum of an endomorphism and a $2$-torsion point, with the identity giving the generator $(z, 1)$.
+
+We show that $E_d(K) = E_d(D_0)$ for infinitely many $\lambda \in \QQ^\times$. Take a smooth projective geometrically integral model $X$ of $K/D_0$ by resolution of singularities in characteristic zero. Any new point gives a nonconstant rational map $X \dashrightarrow E_d$ over $D_0$, since $D_0$ is algebraically closed in $K$. By the extension theorem for maps into abelian varieties and the Albanese property, this yields a nonzero homomorphism $\Alb(X) \to E_d$ over $D_0$ (for descent, work over $\overline{D_0}$ and subtract the value at a chosen base point; the induced homomorphism is independent of the base point and hence Galois invariant).
+
+By complete reducibility, a fixed abelian variety admits only finitely many $D_0$-isogeny classes of elliptic quotients. Twists indexed by distinct square classes of $d$ are pairwise nonisogenous over $D_0$: over $\overline{D_0}$, their rational $\Hom$ space identifies with $\QQ$ with Galois action by the product of their quadratic characters, since $E$ has no complex multiplication. There are infinitely many distinct square classes among $P(\lambda t)$ because the simple finite zero sets may be chosen pairwise disjoint by avoiding finitely many rational scalars at each step, and these classes remain distinct in $K$ by relative algebraic closedness of $D_0$ in $K$. Set $z_i = \lambda_i t_i$ and $d_i = P(z_i)$. First choose $\lambda_1 \in \QQ^\times$ giving $E_{d_1}(K) = E_{d_1}(k_0(t_1))$. In the second pencil, exclude the square class of $d_1$ as well and choose $\lambda_2 \in \QQ^\times$ from the remaining classes. Then $d_1, d_2$ have independent square classes in $K^\times / (K^\times)^2$, and neither twist acquires extra points or extra torsion.
+
+\emph{Coding the integers.} Work in $L = K(h_1, h_2)$ with $h_i^2 = d_i$ and $P_i = (z_i, h_i) \in E(L)$. All equations over $L$ below can be expressed over $K$ in the basis $1, h_1, h_2, h_1 h_2$, with membership in $K$ imposed by three zero coordinates; thus all coefficients lie in $\QQ[a, b]$ and rational denominators can be cleared. Inside $E(L)$, each cyclic subgroup $\ZZ P_i$ is existentially definable: the doubles of the images of $E_{d_i}(K)$ under $(x, y) \mapsto (x, h_i y)$ form $2\ZZ P_i$, and adjoining its translate by $P_i$ (together with the identity point) yields $\ZZ P_i$. Points and group laws admit finite affine charts, and nonvanishing is expressed with inverse witnesses in a field.
+
+For every integer $m$ outside a fixed finite set, we give one existential test on $m P_1, n P_1, r P_2$ recognizing $n = mr$. Write
+\[
+  Q = m P_1 + P_2, \qquad U = n P_1 + r P_2.
+\]
+Complete $z_1, z_2$ to a transcendence basis of $K/k_0$ with a tuple $\mathbf{t}$. Then $P_1, P_2$ are independent generic points of $E$, and $L$ is finite of some degree $D$ over $L_0 = k_0(P_1, P_2, \mathbf{t})$. Accept the case $n = r = 0$ separately; otherwise require solvability in $L$, for $0 \le i \le D$, of the conic equations
+\begin{equation}\label{eq:conic-test}
+  x(2^i U)\,Y_i^2 + x(Q)\,Z_i^2 = 1.
+\end{equation}
+The point coordinates are defined since $P_1, P_2$ are independent generic points. If $n = mr$, then $U = rQ$ with $r \neq 0$, so both coefficients are nonzero in the one-variable field $k_0(Q)$; Tsen's theorem supplies a point on the projective conic there, hence an affine point since a smooth conic with a point over an infinite field has infinitely many points.
+
+For the converse, use the valuation of $L_0$ at the divisor $Q = T$. Because $(P_1, P_2) \mapsto (P_1, Q)$ is an automorphism of $E^2$, $x(Q)$ has valuation $1$ and the residue field is $k_0(P_1, \mathbf{t})$. These divisors are distinct for distinct $m$. A finite separable extension ramifies at only finitely many prime divisors of this fixed smooth model (deleting the poles and discriminant zeros of a primitive polynomial). Outside the resulting finite exceptional set of $m$, prolong the valuation to $L$ with ramification index $1$ and residue degree at most $D$.
+
+If $s = n - mr \neq 0$, then the coefficients $x(2^i U)$ are units reducing in the residue field to
+\[
+  f_i = x\big(2^i(s P_1 + r T)\big).
+\]
+The two terms on the left of \eqref{eq:conic-test}, when nonzero, have valuations of opposite parity. Therefore the first term must have valuation $0$ and the second must vanish in the residue field, forcing each $f_i$ to be a square in the residue extension. However, the square classes of $f_0, \dots, f_D$ are independent over $k_0(P_1, \mathbf{t})$: for each $i$, at any preimage of $T$ under the \'etale map $P_1 \mapsto 2^i(s P_1 + r T)$, the function $f_i$ has a simple zero, while no other $f_j$ ($j \neq i$) has a zero or pole there (since multiplication by a positive power of $2$ cannot send $T$ to $\pm T$ or the identity, or send one of these three points to $T$, as $T$ has infinite order). Independence of square classes by valuations forces the residue extension to have degree at least $2^{D+1} > D$, a contradiction.
+
+\emph{Removing the finite exceptional set.} Fix a good nonzero integer $h$. The test at $m = h$ on $hn P_1, r P_2$ recognizes $n = r$, identifying the two copies of $\ZZ$. Choose a positive integer $q_0$ exceeding $|m_0 - h|$ for every bad $m_0$, so that $q_0 m + h$ is always good. Given $m P_1, n P_1, r P_2$, first obtain $r P_1 \in \ZZ P_1$ from $r P_2$ via the $m = h$ equality test, so $(q_0 n + hr) P_1 = q_0 (n P_1) + h (r P_1)$ is expressed purely in the group law; applying the test to $(q_0 m + h) P_1 + P_2$ and $(q_0 n + hr) P_1 + r P_2$ then recognizes $q_0 n + hr = (q_0 m + h) r$, hence $n = mr$, for every triple. These fixed multiples use only the group law, yielding an existential interpretation of integer arithmetic with its constants. By the Davis--Putnam--Robinson--Matiyasevich theorem, solvability is undecidable. Disjunctions are removed by products, and finitely many equations $U = 0, V = 0$ over $K$ are combined into a single equation via $U^2 - d_1 V^2 = 0$ using the fixed nonsquare $d_1$, clearing rational denominators. (No effectivity of these choices as a function of $K$ is needed for this fixed-field theorem.)
+
+Finally, the specialization argument of Theorem~\ref{thm:field-h10-basic} gives the assertion for any purely transcendental extension of $K$. In $\cF$, place $a, b$ into a common finite comparison field and take its finite relative algebraic closure $K \subset \cF$ from Theorem~\ref{thm:global-rat}(3); since $\cF/K$ is purely transcendental, $\Hten(\cF; a, b)$ is undecidable for a single equation.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{Goe26KZ\,}
+\raggedright
+
+\bibitem[Bor91]{Bor91}
+A.~Borel, \emph{Linear Algebraic Groups}, 2nd ed., Graduate Texts in Mathematics, vol.~126, Springer-Verlag, New York, 1991.
+
+\bibitem[Bro12]{Bro12}
+F.~Brown, \emph{Mixed Tate motives over $\mathbb{Z}$}, Ann.\ of Math.\ (2) \textbf{175} (2012), no.~2, 949--976.
+
+\bibitem[Eis04]{Eis04}
+K.~Eisentr\"ager, \emph{Hilbert's tenth problem for function fields of varieties over $\mathbb{C}$}, Int.\ Math.\ Res.\ Not.\ \textbf{2004} (2004), no.~59, 3191--3205, \href{https://arxiv.org/abs/math/0609540}{arXiv:math/0609540}
+
+\bibitem[Goe26KZ]{Goe26KZ}
+D.~Goel, \emph{Kontsevich and Zagier's (2001) Problem~1 Is Solved: All Algebraic Relations Among Periods Are Decidable}, preprint (December~13, 2026), \url{https://hexagonmath.org/2612.01785}
+
+\bibitem[Goe26NP]{Goe26NP}
+D.~Goel, \emph{Non-periods}, preprint (December~13, 2026), \url{https://hexagonmath.org/2612.01765}
+
+\bibitem[Goe26RP]{Goe26RP}
+D.~Goel, \emph{The Real Exponential Field Expanded by Semialgebraic Integrals and Restricted Periods Is Decidable}, preprint (December~13, 2026), \url{https://doi.org/10.5281/zenodo.25163620}
+
+\bibitem[Jou73]{Jou73}
+J.-P.~Jouanolou, \emph{Une suite exacte de Mayer--Vietoris en $K$-th\'eorie alg\'ebrique}, in \emph{Algebraic $K$-Theory~I}, Lecture Notes in Math., vol.~341, Springer, Berlin, 1973, pp.~293--316.
+
+\bibitem[KR92]{KR92}
+K.~H.~Kim and F.~W.~Roush, \emph{Diophantine undecidability of $\mathbb{C}(t_1, t_2)$}, J.\ Algebra \textbf{150} (1992), 35--44.
+
+\bibitem[KZ01]{KZ01}
+M.~Kontsevich and D.~Zagier, \emph{Periods}, in \emph{Mathematics Unlimited---2001 and Beyond}, Springer, Berlin, 2001, pp.~771--808.
+
+\bibitem[MS22]{MS22}
+R.~Miller and A.~Shlapentokh, \emph{On existential definitions of C.E.\ subsets of rings of functions of characteristic~$0$}, Ann.\ Pure Appl.\ Logic \textbf{173} (2022), no.~4, 103076, \href{https://arxiv.org/abs/1706.03302}{arXiv:1706.03302}
+
+\bibitem[Mil17]{Mil17}
+J.~S.~Milne, \emph{Algebraic Groups: The Theory of Group Schemes of Finite Type over a Field}, Cambridge Studies in Advanced Mathematics, vol.~170, Cambridge Univ.\ Press, 2017.
+
+\bibitem[OAI-M]{OAI-M}
+OpenAI, \emph{Monodromy and algebraic relations among periods}, preprint (December~9, 2026), \url{https://github.com/openai/math}
+
+\bibitem[OAI-SF]{OAI-SF}
+OpenAI, \emph{Single-fold Diophantine representations}, preprint (September~24, 2026), \url{https://github.com/openai/math}
+
+\bibitem[OAI-ZP]{OAI-ZP}
+OpenAI, \emph{Effective Zilber--Pink for mixed Shimura varieties}, preprint (December~11, 2026), \url{https://github.com/openai/math}
+
+\bibitem[Ros61]{Ros61}
+M.~Rosenlicht, \emph{Toroidal algebraic groups}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{12} (1961), 984--988.
+
+\bibitem[Shi98]{Shi98}
+G.~Shimura, \emph{Abelian Varieties with Complex Multiplication and Modular Functions}, Princeton Mathematical Series, vol.~46, Princeton Univ.\ Press, 1998.
+
+\bibitem[Sta26]{Sta26}
+M.~Stander, \emph{Gamma values and the ring of ordinary periods}, preprint (December~2026), \url{https://hexagonmath.org/2612.01784}
+
+\bibitem[VS15]{VS15}
+J.~Viu-Sos, \emph{A semi-canonical reduction for periods of Kontsevich--Zagier}, preprint (2015), \href{https://arxiv.org/abs/1509.01097}{arXiv:1509.01097}
+
+\bibitem[ZY26]{ZY26}
+Y.~Zhang and Y.~Yang, \emph{Gamma values and the ring of periods}, preprint (December~2026), \url{https://hexagonmath.org/2612.01737}
+
+\end{thebibliography}
+
+\end{document}
