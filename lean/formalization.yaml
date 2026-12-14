@@ -1,0 +1,172 @@
+version: v0.4
+project:
+  name: Uniform exponent-4 Laurent two-Pell single-fold definability of Z and N
+  description: >-
+    Lean proves TwoPell.laurent_two_pell_single_fold_Z_and_N, formalizing the
+    unconditional pure-algebraic core of Theorem 1.3(1) (line 338) and Theorem
+    5.1 (lines 993-1009, proof lines 1011-1055, and eq. (5.7) lines 1063-1067)
+    in Kontsevich-Zagier's (2001) Period Field Is Purely Transcendental and
+    Pinpoints Where Hilbert's Tenth Problem Breaks. The compared statement in
+    RegistryChallenge.lean imports only Mathlib and uses zero custom
+    definitions, zero custom interface structures, and zero custom axioms. The
+    proof in RegistrySolution.lean privately imports only the unconditional
+    pure-Mathlib Laurent engine PeriodFieldH10.Laurent.TwoPellConverse (which
+    depends solely on Core, PellForward, WidthAndNonsquare, and Chebyshev, with
+    zero imports of Inputs.lean or any conditional module). For every
+    characteristic-zero integral domain R and element a in R such that every
+    finite subset containing a lies in a unital subring admitting an injective
+    ring homomorphism into a univariate Laurent polynomial ring K[xi, xi^-1]
+    over an algebraically closed field K of characteristic zero sending a to a
+    nonconstant Laurent polynomial: (1) the explicit exponent M = 4 two-Pell
+    system I_{a,4} (eq. (5.1)) defines Z single-fold inside R (unique 8-tuple
+    witness per integer, no solutions outside Z); (2) the explicit system
+    N_{a,4} (eqs. (5.1)-(5.2)) defines N single-fold inside R (unique witness
+    tuple per natural number, no solutions outside N); and (3) a^8 - 1 is not a
+    square in FractionRing R, yielding the lossless equation conjunction
+    u^2 - (a^8 - 1) v^2 = 0 <-> u = 0 /\ v = 0 (eq. (5.7)). Absorbing extra
+    variables from multi-variable Laurent rings into K (line 1022), single-fold
+    Diophantine representation of arbitrary recursively enumerable subsets of
+    N^n and the resulting undecidable polynomial family H(a, j, W) = 0 (lines
+    994-998 and 1057-1067), affine-curve and finitely-generated-domain
+    extensions (Theorem 1.3(2)-(3), Theorem 5.2, Corollary 5.3), Theorems 1.1,
+    1.2, 1.4, 1.5, Appendices A-B, and the 18 separate PeriodFieldH10
+    declarations remain outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.NT, math.LO, math.AG]
+  msc2020: [11U05, 03D35, 11D09]
+sources:
+- title: Kontsevich-Zagier's (2001) Period Field Is Purely Transcendental and Pinpoints Where Hilbert's Tenth Problem Breaks
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25182068
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25182068
+  relationship: formalizes
+  note: >-
+    Public v1.08 TeX (P_125A_v1.08.tex at main / v1.08 commit
+    6257b4e876e8dcdc6a1ea130e1d4eb1bb9d08620, 1,334 lines), Theorem 1.3(1)
+    (line 338) and Theorem 5.1 (lines 993-1009, proof lines 1011-1055, and eq.
+    (5.7) lines 1063-1067).
+- title: Periods
+  authors: [Maxim Kontsevich, Don Zagier]
+  id: 10.1007/978-3-642-56478-9_39
+  type: paper
+  location: https://doi.org/10.1007/978-3-642-56478-9_39
+  relationship: background
+  note: Foundational paper introducing the ring and field of Kontsevich-Zagier periods.
+- title: The Diophantine problem for polynomial rings and fields of rational functions
+  authors: [J. Denef]
+  id: 10.1090/s0002-9947-1978-0491583-7
+  type: paper
+  location: https://doi.org/10.1090/s0002-9947-1978-0491583-7
+  relationship: background
+  note: Classical Pell-equation method for Diophantine definability of integers in polynomial rings.
+- title: On existential definitions of c.e. subsets of rings of functions of characteristic 0
+  authors: [Russell Miller, Alexandra Shlapentokh]
+  id: 10.1016/j.apal.2021.103076
+  type: paper
+  location: https://doi.org/10.1016/j.apal.2021.103076
+  relationship: background
+  note: Background on Diophantine definability over characteristic-zero function rings.
+- title: Diophantine undecidability of C(t1, t2)
+  authors: [K.H. Kim, F.W. Roush]
+  id: 10.1016/s0021-8693(05)80047-x
+  type: paper
+  location: https://doi.org/10.1016/s0021-8693(05)80047-x
+  relationship: background
+  note: Background on Hilbert's tenth problem over complex function fields.
+related_formalizations:
+- id: lean/PeriodFieldH10/Laurent/TwoPellConverse.lean
+  relationship: extends
+  note: >-
+    Restates PeriodFieldH10.thm_laurent_two_pell_single_fold_Z_and_N over pure
+    Mathlib types with zero custom definitions in RegistryChallenge.lean and
+    adds the explicit lossless equation-conjunction equivalence
+    u^2 - (a^8 - 1) v^2 = 0 <-> u = 0 /\ v = 0, privately importing
+    PeriodFieldH10.Laurent.TwoPellConverse for the proof.
+status:
+  completeness: partial
+  scope: >-
+    TwoPell.laurent_two_pell_single_fold_Z_and_N alone is compared. The
+    compared statement in RegistryChallenge.lean imports only Mathlib and uses
+    zero custom definitions, zero custom interface structures, and zero custom
+    axioms. RegistrySolution.lean imports Mathlib plus the five unconditional
+    pure-Mathlib Laurent modules (Core, PellForward, WidthAndNonsquare,
+    Chebyshev, TwoPellConverse) in PeriodFieldH10, with zero imports of
+    Inputs.lean or any conditional module. RegistryChallenge contains one
+    intentional comparison placeholder. The solution and supporting library
+    have no open proofs or custom axioms. The 18 separate declarations of
+    PeriodFieldH10 (11 unconditional pure-Mathlib engines, 2 non-vacuity
+    consistency witnesses, and 5 conditional headline reductions) are separate
+    and outside the comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini developed the supporting
+      PeriodFieldH10 library and authored, proved, and packaged the
+      TwoPell.laurent_two_pell_single_fold_Z_and_N target. Separate Google
+      Gemini and OpenAI Codex sessions independently reviewed the statement,
+      scope, and package and verified the proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The compared theorem TwoPell.laurent_two_pell_single_fold_Z_and_N
+    formalizes the unconditional pure-algebraic core of Theorem 1.3(1)
+    (line 338) and Theorem 5.1 (lines 993-1009, proof lines 1011-1055, and eq.
+    (5.7) lines 1063-1067) in the public v1.08 TeX P_125A_v1.08.tex at main /
+    v1.08 commit 6257b4e876e8dcdc6a1ea130e1d4eb1bb9d08620. Specifically, the
+    theorem takes the finite-subset univariate-Laurent embedding hypothesis
+    into LaurentPolynomial K (K algebraically closed of characteristic zero,
+    with the image of a nonconstant) directly, rather than formalizing the
+    multi-variable absorption of extra Laurent variables into K (line 1022);
+    and proves single-fold definability of Z by I_{a,4} (eq. (5.1)),
+    single-fold definability of N by N_{a,4} (eqs. (5.1)-(5.2)), nonsquareness
+    of a^8 - 1 in FractionRing R, and lossless equation conjunction
+    u^2 - (a^8 - 1) v^2 = 0 <-> u = 0 /\ v = 0 (eq. (5.7)). Single-fold
+    Diophantine representation of arbitrary recursively enumerable subsets of
+    N^n and the resulting undecidable family H(a, j, W) = 0 (lines 994-998 and
+    1057-1067), affine-curve and finitely-generated-domain extensions (Theorem
+    1.3(2)-(3), Theorem 5.2, Corollary 5.3), Theorems 1.1, 1.2, 1.4, 1.5,
+    Appendices A-B, and the 18 separate declarations in PeriodFieldH10 remain
+    outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  - OpenAI Codex
+  notes: >-
+    Independent sessions checked all three parts of
+    TwoPell.laurent_two_pell_single_fold_Z_and_N (tuple projections in
+    pellSingle, pellInt, and pellNat; exponent M = 4 systems I_{a,4} and
+    N_{a,4}; nonsquareness of a^8 - 1 and lossless equation conjunction)
+    against public v1.08 TeX lines 338, 993-1009, 1011-1055, and eq. (5.7)
+    lines 1063-1067. RegistryChallenge.lean imports only Mathlib with zero
+    custom definitions; RegistrySolution.lean privately imports only the
+    unconditional pure-Mathlib Laurent engine
+    PeriodFieldH10.Laurent.TwoPellConverse (zero imports of Inputs.lean or any
+    conditional module).
+alignment:
+  namespace: TwoPell
+  statements:
+  - source: >-
+      For every characteristic-zero integral domain R and element a in R such
+      that every finite subset containing a lies in a unital subring admitting
+      an injective ring homomorphism into a univariate Laurent polynomial ring
+      K[xi, xi^-1] over an algebraically closed characteristic-zero field K
+      sending a to a nonconstant Laurent polynomial: (1) the explicit M = 4
+      two-Pell system I_{a,4} (eq. (5.1), lines 1001-1004) defines Z
+      single-fold inside R (unique 8-tuple witness per integer, no solutions
+      outside Z); (2) the explicit system N_{a,4} (eqs. (5.1)-(5.2), lines
+      1005-1009) defines N single-fold inside R (unique witness tuple per
+      natural number, no solutions outside N); and (3) a^8 - 1 is not a square
+      in FractionRing R, yielding u^2 - (a^8 - 1) v^2 = 0 <-> u = 0 /\ v = 0
+      (eq. (5.7), lines 1028 and 1063-1067; Theorem 1.3(1) line 338 and Theorem
+      5.1 lines 993-1009).
+    lean: TwoPell.laurent_two_pell_single_fold_Z_and_N
+    module: RegistryChallenge
+    status: proved

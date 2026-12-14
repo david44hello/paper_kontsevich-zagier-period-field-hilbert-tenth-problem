@@ -1,10 +1,15 @@
-# Kontsevich–Zagier's (2001) Period Field Is Purely Transcendental and Pinpoints Where Hilbert's Tenth Problem Breaks
+# Uniform exponent-4 Laurent two-Pell single-fold definability of `ℤ` and `ℕ`
 
-Author: Dave Goel
+The compared statement uses only Mathlib definitions, zero custom definitions, zero custom interface structures, and zero custom axioms, and its proof uses zero custom axioms and imports only Mathlib together with the unconditional pure-Mathlib Laurent engine in `PeriodFieldH10`. Lean proves that for every characteristic-zero integral domain `R` and `a : R` such that every finite subset containing `a` embeds into a univariate Laurent polynomial ring `K[ξ, ξ⁻¹]` (`K` algebraically closed of characteristic zero) with `a` nonconstant, the explicit `M = 4` two-Pell system `I_{a,4}` defines `ℤ` single-fold inside `R`, `N_{a,4}` defines `ℕ` single-fold inside `R`, `a^8 - 1` is nonsquare in `FractionRing R`, and `u^2 - (a^8 - 1) v^2 = 0 ↔ u = 0 ∧ v = 0`, formalizing the unconditional pure-algebraic core of [Theorem 1.3(1) and Theorem 5.1](https://doi.org/10.5281/zenodo.25182068).
 
-## Contents
-- `P_125A_v1.08.pdf` — standalone manuscript (`v1.08`, 33 pages)
-- `P_125A_v1.08.tex` — standalone LaTeX source
+| Component | Verified result |
+|---|---|
+| Single-fold definability of `ℤ` by `I_{a,4}` (Theorem 1.3(1) line 338; Theorem 5.1 eq. (5.1), lines 1001–1004) | With `b = c^4`, `D = c^8 - 1` at both `c = a` and `c = a + n` in `X^2 - D Y^2 = 1`, `X - 1 = (b - 1) H₀`, `b X Y - n = D J`, every `k : ℤ` has a unique 8-tuple witness in `R`, and any `n : R` admitting a witness lies in `ℤ`. |
+| Single-fold definability of `ℕ` by `N_{a,4}` (Theorem 5.1 eqs. (5.1)–(5.2), lines 1005–1009) | Imposing `I_{a,4}(n)`, `I_{a,4}(m)`, and `4 X₁ + 3 Y₁ - 4 m = (4 a^4 - 5) Z`, every `k : ℕ` has a unique witness tuple `(wn, m, wm, Z)` in `R`, and any `n : R` admitting a witness lies in `ℕ`. |
+| Nonsquareness of `a^8 - 1` and lossless conjunction (Theorem 5.1 eq. (5.7), lines 1028 and 1063–1067) | `a^8 - 1` is not a square in `FractionRing R`, and consequently `u^2 - (a^8 - 1) v^2 = 0 ↔ u = 0 ∧ v = 0` for all `u, v : R`. |
 
-## Rights
-All rights reserved.
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
+
+The sole comparison covers `TwoPell.laurent_two_pell_single_fold_Z_and_N` (the unconditional `M = 4` Laurent two-Pell theorem under the finite-subset univariate-Laurent embedding hypothesis in the [public `v1.08` TeX](https://github.com/david44hello/paper_kontsevich-zagier-period-field-hilbert-tenth-problem/blob/6257b4e876e8dcdc6a1ea130e1d4eb1bb9d08620/P_125A_v1.08.tex), line 338, lines 993–1009, lines 1011–1055, and eq. (5.7) lines 1063–1067). Absorbing extra variables from multi-variable Laurent rings into `K` (line 1022), single-fold Diophantine representation of arbitrary recursively enumerable subsets of `ℕ^n` and the resulting undecidable polynomial family `H(a, j, W) = 0` (lines 994–998 and 1057–1067), affine-curve and finitely-generated-domain extensions (Theorem 1.3(2)–(3), Theorem 5.2, Corollary 5.3), Theorems 1.1, 1.2, 1.4, 1.5, and Appendices A–B (motivic/Tannakian period torsors, CM-period factorizations, period-ring dichotomy, and field Hilbert's tenth problem) remain outside it. The [supporting library](lean/CLAIM_MAP.tsv) contains 18 separate declarations in `PeriodFieldH10` (11 unconditional pure-Mathlib engines, 2 concrete non-vacuity consistency witnesses, and 5 conditional headline reductions parameterized by explicit external interfaces).
+
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

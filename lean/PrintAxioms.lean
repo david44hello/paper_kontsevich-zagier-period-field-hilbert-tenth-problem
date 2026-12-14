@@ -1,0 +1,25 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import PeriodFieldH10
+public import RegistrySolution
+
+#print axioms TwoPell.laurent_two_pell_single_fold_Z_and_N
+#print axioms PeriodFieldH10.pell_forward_polynomial_witnesses
+#print axioms PeriodFieldH10.laurent_nonsquare_and_width_lower_bound
+#print axioms PeriodFieldH10.chebyshev_separability_and_root_exclusion
+#print axioms PeriodFieldH10.thm_laurent_two_pell_single_fold_Z_and_N
+#print axioms PeriodFieldH10.single_fold_int_encoding_and_nonsquare_conjunction
+#print axioms PeriodFieldH10.hodge_jump_stabilization_and_pure_transcendence_concat
+#print axioms PeriodFieldH10.cm_type_horizontal_slicing_and_central_conjugation
+#print axioms PeriodFieldH10.cm_weight_half_factoriality_atomicity_and_non_ufd
+#print axioms PeriodFieldH10.parameter_free_ae_transfer_and_poly_pell_descent
+#print axioms PeriodFieldH10.purely_transcendental_specialization_and_equiv
+#print axioms PeriodFieldH10.elliptic_curve_conic_valuation_and_shift_engine
+#print axioms PeriodFieldH10.nv_geometric_period_inputs
+#print axioms PeriodFieldH10.nv_diophantine_and_curve_inputs
+#print axioms PeriodFieldH10.thm_1_1_pure_transcendence_hodge_jumps_and_mixed_tate
+#print axioms PeriodFieldH10.thm_1_2_poly_models_localized_units_and_cm_factorization
+#print axioms PeriodFieldH10.thm_1_3_uniform_single_fold_laurent_curves_and_fg_domains
+#print axioms PeriodFieldH10.thm_1_4_sharp_period_ring_dichotomy_and_adjunctions
+#print axioms PeriodFieldH10.thm_1_5_ae_undecidability_and_field_h10
